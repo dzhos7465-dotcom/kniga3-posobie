@@ -44,7 +44,7 @@ img{display:block;max-width:100%}
 #rail{grid-row:1/3;display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:2px;overflow:auto}
 .badge{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font:34px var(--fh);color:#2a1d00;
  background:linear-gradient(180deg,#ffd75a,var(--gold) 45%,var(--gold2));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 #c98400,0 10px 22px rgba(0,0,0,.35);text-decoration:none;margin-bottom:6px}
-.pgb{position:relative;width:58px;height:46px;border-radius:14px;font:20px var(--fa);font-weight:700;color:#cfe6cf;
+.pgb{position:relative;width:58px;height:46px;border-radius:14px;font:20px var(--fa);font-weight:700;color:#f3d6bd;
  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.25);transition:.2s}
 .pgb:hover{color:#fff}
 .pgb.on{background:linear-gradient(180deg,#fff,#f1ead7);color:var(--g2);box-shadow:inset 0 2px 0 #fff,0 3px 0 #cdbf9c,0 8px 18px rgba(0,0,0,.35)}
@@ -96,8 +96,11 @@ img{display:block;max-width:100%}
 .ln{display:flex;align-items:center;gap:10px;margin:0 0 10px}
 .ln .who{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:19px var(--fa);font-weight:700;color:#fff;
  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.15)}
-.ln.s1 .who{background:linear-gradient(180deg,#4fb862,var(--spk1))}
+.ln.s1 .who{background:linear-gradient(180deg,#ffa24a,var(--spk1))}
 .ln.s2 .who{background:linear-gradient(180deg,#5b93e6,var(--spk2))}
+/* полное имя говорящего над репликой диалога (решение Джо 11.12) */
+.ln .bub .nm{font:700 14px var(--fa);line-height:1.2;margin:-2px 0 3px;opacity:.8}
+.ln.s1 .bub .nm{color:#b4560a}.ln.s2 .bub .nm{color:#2a5db0}
 .bub{min-width:0;padding:9px 18px 10px;border-radius:18px;transition:.25s;position:relative}
 .bub .ar{font-size:25px;line-height:1.55;display:block}
 .ln.s1 .bub{background:linear-gradient(180deg,#fff3e6,#fde3c6);color:#a14d06;box-shadow:inset 0 1px 0 #fff,0 2px 0 #f3cfa6}
@@ -134,7 +137,7 @@ img{display:block;max-width:100%}
 .prompt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:12px 16px;border-radius:var(--r2);background:linear-gradient(180deg,#fff,#f7f1e2);box-shadow:var(--sh)}
 .prompt .ar{font-size:26px;flex:1}
 .tfb{width:64px;height:52px;border-radius:14px;font:900 26px var(--fr);position:relative}
-.tfb.y{color:var(--g2);background:linear-gradient(180deg,#fff,#eef7ea);box-shadow:inset 0 1px 0 #fff,0 3px 0 #cfe3c6}
+.tfb.y{color:var(--g2);background:linear-gradient(180deg,#fff,#fdf1e4);box-shadow:inset 0 1px 0 #fff,0 3px 0 #f1d3b4}
 .tfb.n{color:#b23a3e;background:linear-gradient(180deg,#fff,#fbeeee);box-shadow:inset 0 1px 0 #fff,0 3px 0 #ecd0d0}
 .after{width:100%;font-size:22px;color:var(--g2)}
 
@@ -183,7 +186,7 @@ img{display:block;max-width:100%}
 .model .ln .who{width:30px;height:30px;font-size:15px}
 .model .ln.s2 .who{background:linear-gradient(180deg,#f4a24c,#e27b18)}
 .model .ln.s2 .bub{background:linear-gradient(180deg,#fff4e6,#ffe6c8);color:#9a4c00;box-shadow:inset 0 1px 0 #fff,0 2px 0 #f0d2a8}
-.frame{display:flex;flex-wrap:wrap;gap:10px;padding:14px;border-radius:var(--r2);border:2px solid #cfe6c8;background:#f6fbf3}
+.frame{display:flex;flex-wrap:wrap;gap:10px;padding:14px;border-radius:var(--r2);border:2px solid #f1d3b4;background:#fffaf4}
 .fc{width:96px;border-radius:14px;background:#fff;box-shadow:var(--sh);padding:5px 5px 6px;text-align:center;transition:.2s;position:relative}
 .fc img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px}
 .fc .ar{font-size:17px;display:block}
@@ -220,7 +223,7 @@ img{display:block;max-width:100%}
 .qcol,.acol{display:flex;flex-direction:column;gap:10px}
 .qb{position:relative;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;text-align:right;transition:.2s}
 .qcol .qb{background:linear-gradient(180deg,#fff3e6,#ffe4c6);box-shadow:inset 0 1px 0 #fff,0 2px 0 #f0cfa2}
-.acol .qb{background:linear-gradient(180deg,#f0f8e6,#e0efcf);box-shadow:inset 0 1px 0 #fff,0 2px 0 #c9e0b0}
+.acol .qb{background:linear-gradient(180deg,#fff6ec,#fbe6cf);box-shadow:inset 0 1px 0 #fff,0 2px 0 #f0cfa8}
 .qb .ar{font-size:19px;flex:1}
 .qb .lt{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:15px var(--fa);font-weight:700;color:var(--mute)}
 .qb.on{box-shadow:0 0 0 3px var(--gold),0 0 18px 4px rgba(255,194,26,.5)}
@@ -441,7 +444,7 @@ body.kids #note{display:none}
 .bt.on{color:#2a1d00;background:linear-gradient(180deg,#fff,#f1ead7);box-shadow:inset 0 2px 0 #fff,0 3px 0 #b9ab85}
 .bt.done{color:#2a1d00;background:linear-gradient(180deg,#fff3c4,#ffd75a);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 #c98400,0 0 18px rgba(255,194,26,.4)}
 .bt.ar2{width:48px;padding:0;font-size:20px}
-.tg{display:flex;align-items:center;gap:10px;color:#cfe6cf;font-size:14px;font-weight:900;white-space:nowrap}
+.tg{display:flex;align-items:center;gap:10px;color:#f3d6bd;font-size:14px;font-weight:900;white-space:nowrap}
 .sw{width:50px;height:28px;border-radius:999px;background:rgba(0,0,0,.35);box-shadow:inset 0 2px 4px rgba(0,0,0,.4);position:relative;transition:.2s}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,#fff,#e8e2d0);box-shadow:0 2px 4px rgba(0,0,0,.3);transition:.2s}
 .sw.on{background:linear-gradient(180deg,var(--gold),var(--gold2))}
@@ -497,7 +500,7 @@ body.kids #note{display:none}
 .u7-quiz.show{display:flex}
 .u7-quiz .q{direction:ltr;font-size:14px;color:var(--mute)}
 .u7-quiz .ls{display:flex;gap:8px}
-.u7-quiz .ls button{position:relative;width:54px;height:54px;border-radius:16px;font:28px var(--fa);font-weight:700;color:var(--g2);background:linear-gradient(180deg,#fff,#eef7ea);box-shadow:inset 0 1px 0 #fff,0 3px 0 #cfe3c6}
+.u7-quiz .ls button{position:relative;width:54px;height:54px;border-radius:16px;font:28px var(--fa);font-weight:700;color:var(--g2);background:linear-gradient(180deg,#fff,#fdf1e4);box-shadow:inset 0 1px 0 #fff,0 3px 0 #f1d3b4}
 .u7-quiz .sc2{margin-inline-start:auto;direction:ltr;font-size:14px;color:var(--g2)}
 .u7-nash{border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh);background:#fff;max-width:640px;margin:0 auto;position:relative}
 .u7-nash img{width:100%}
@@ -534,7 +537,7 @@ body.tch #tchip{display:block}
  .trow{display:flex;align-items:center;gap:12px;direction:rtl}
  .trow .badge{width:46px;height:46px;font-size:26px;border-radius:14px;margin:0}
  .trow .tt{font:26px var(--fh);color:#fff}
- .trow .pp2{margin-inline-start:auto;direction:ltr;color:#b9d8b9;font-size:13px}
+ .trow .pp2{margin-inline-start:auto;direction:ltr;color:#e0c2a6;font-size:13px}
  .strip{display:flex;gap:6px;direction:rtl;margin-top:12px;overflow-x:auto;scrollbar-width:none}
  .strip .pgb{flex:none;width:44px;height:36px;font-size:16px;border-radius:11px}
  #stage{display:block;padding:14px 10px 120px}
@@ -986,7 +989,7 @@ KNIGA[1]={
   x5:'Нажмите номер, дети находят слово и читают его.'}
 };
 
-const N=1,ASSET={"a_abwab":"../a/1/a_abwab.mp3?h=7e98ee86","a_abyad":"../a/1/a_abyad.mp3?h=de7e8ab4","a_ahmar":"../a/1/a_ahmar.mp3?h=f1e19c5e","a_akhdar":"../a/1/a_akhdar.mp3?h=949dd7f8","a_alwan":"../a/1/a_alwan.mp3?h=2239fa44","a_asfar":"../a/1/a_asfar.mp3?h=86d8e28c","a_aswad":"../a/1/a_aswad.mp3?h=3733878f","a_azraq":"../a/1/a_azraq.mp3?h=45bd5864","a_bab":"../a/1/a_bab.mp3?h=16fa981d","a_la_adri":"../a/1/a_la_adri.mp3?h=f5863054","a_lawn":"../a/1/a_lawn.mp3?h=336948e2","d_0":"../a/1/d_0.mp3?h=ae3dea40","d_1":"../a/1/d_1.mp3?h=1a3538d9","d_10":"../a/1/d_10.mp3?h=b8c92bf1","d_2":"../a/1/d_2.mp3?h=cefe93f3","d_3":"../a/1/d_3.mp3?h=63319d5f","d_4":"../a/1/d_4.mp3?h=ec8682bb","d_5":"../a/1/d_5.mp3?h=d9f6db8a","d_6":"../a/1/d_6.mp3?h=2d920cd0","d_7":"../a/1/d_7.mp3?h=d5081156","d_8":"../a/1/d_8.mp3?h=b7834a06","d_9":"../a/1/d_9.mp3?h=cce157ce","d_full":"../a/1/d_full.mp3?h=4fc4365f","x3_0":"../a/1/x3_0.mp3?h=3bcc43f7","x3_1":"../a/1/x3_1.mp3?h=e57706b7","x3_2":"../a/1/x3_2.mp3?h=865238ca","x3_3":"../a/1/x3_3.mp3?h=057b2c41","x3_4":"../a/1/x3_4.mp3?h=b4fbf342","x3_5":"../a/1/x3_5.mp3?h=ed453de7","x4_0":"../a/1/x4_0.mp3?h=b542300e","x4_1":"../a/1/x4_1.mp3?h=16b7b585","x4_2":"../a/1/x4_2.mp3?h=86ae2c18","x4_3":"../a/1/x4_3.mp3?h=0d5f64d9","x4_4":"../a/1/x4_4.mp3?h=51357740","x5_0":"../a/1/x5_0.mp3?h=892c9981","x5_1":"../a/1/x5_1.mp3?h=9881ef3b","x5_10":"../a/1/x5_10.mp3?h=41f0cdf7","x5_2":"../a/1/x5_2.mp3?h=e3eb9ad2","x5_3":"../a/1/x5_3.mp3?h=eae0ce03","x5_4":"../a/1/x5_4.mp3?h=191142ec","x5_5":"../a/1/x5_5.mp3?h=aa440337","x5_6":"../a/1/x5_6.mp3?h=42c4b6ec","x5_7":"../a/1/x5_7.mp3?h=92e6f098","x5_8":"../a/1/x5_8.mp3?h=168dc755","x5_9":"../a/1/x5_9.mp3?h=77e6f439","scene":"../a/1/scene.jpg?h=f16782ea","scene_kniga":"../a/1/scene_kniga.jpg?h=87e2f0da","w_abwab":"../a/1/w_abwab.jpg?h=7fdf0bd3","w_abyad":"../a/1/w_abyad.jpg?h=0d51a8f1","w_ahmar":"../a/1/w_ahmar.jpg?h=09bd5be0","w_akhdar":"../a/1/w_akhdar.jpg?h=f50e2446","w_alwan":"../a/1/w_alwan.jpg?h=c2cb2322","w_asfar":"../a/1/w_asfar.jpg?h=40e472bb","w_aswad":"../a/1/w_aswad.jpg?h=b5dccf69","w_azraq":"../a/1/w_azraq.jpg?h=60ca0a32","w_bab":"../a/1/w_bab.jpg?h=f6fe8a08","w_la_adri":"../a/1/w_la_adri.jpg?h=85c5bd9d","w_lawn":"../a/1/w_lawn.jpg?h=443e3d7d"};
+const N=1,ASSET={"a_abwab":"../a/1/a_abwab.mp3?h=7e98ee86","a_abyad":"../a/1/a_abyad.mp3?h=de7e8ab4","a_ahmar":"../a/1/a_ahmar.mp3?h=f1e19c5e","a_akhdar":"../a/1/a_akhdar.mp3?h=949dd7f8","a_alwan":"../a/1/a_alwan.mp3?h=2239fa44","a_asfar":"../a/1/a_asfar.mp3?h=86d8e28c","a_aswad":"../a/1/a_aswad.mp3?h=3733878f","a_azraq":"../a/1/a_azraq.mp3?h=45bd5864","a_bab":"../a/1/a_bab.mp3?h=16fa981d","a_la_adri":"../a/1/a_la_adri.mp3?h=f5863054","a_lawn":"../a/1/a_lawn.mp3?h=336948e2","d_0":"../a/1/d_0.mp3?h=ae3dea40","d_1":"../a/1/d_1.mp3?h=1a3538d9","d_10":"../a/1/d_10.mp3?h=b8c92bf1","d_2":"../a/1/d_2.mp3?h=cefe93f3","d_3":"../a/1/d_3.mp3?h=63319d5f","d_4":"../a/1/d_4.mp3?h=ec8682bb","d_5":"../a/1/d_5.mp3?h=d9f6db8a","d_6":"../a/1/d_6.mp3?h=2d920cd0","d_7":"../a/1/d_7.mp3?h=d5081156","d_8":"../a/1/d_8.mp3?h=b7834a06","d_9":"../a/1/d_9.mp3?h=cce157ce","d_full":"../a/1/d_full.mp3?h=4fc4365f","x3_0":"../a/1/x3_0.mp3?h=3bcc43f7","x3_1":"../a/1/x3_1.mp3?h=e57706b7","x3_2":"../a/1/x3_2.mp3?h=865238ca","x3_3":"../a/1/x3_3.mp3?h=057b2c41","x3_4":"../a/1/x3_4.mp3?h=b4fbf342","x3_5":"../a/1/x3_5.mp3?h=ed453de7","x4_0":"../a/1/x4_0.mp3?h=b542300e","x4_1":"../a/1/x4_1.mp3?h=16b7b585","x4_2":"../a/1/x4_2.mp3?h=86ae2c18","x4_3":"../a/1/x4_3.mp3?h=0d5f64d9","x4_4":"../a/1/x4_4.mp3?h=51357740","x5_0":"../a/1/x5_0.mp3?h=892c9981","x5_1":"../a/1/x5_1.mp3?h=9881ef3b","x5_10":"../a/1/x5_10.mp3?h=41f0cdf7","x5_2":"../a/1/x5_2.mp3?h=e3eb9ad2","x5_3":"../a/1/x5_3.mp3?h=eae0ce03","x5_4":"../a/1/x5_4.mp3?h=191142ec","x5_5":"../a/1/x5_5.mp3?h=aa440337","x5_6":"../a/1/x5_6.mp3?h=42c4b6ec","x5_7":"../a/1/x5_7.mp3?h=92e6f098","x5_8":"../a/1/x5_8.mp3?h=168dc755","x5_9":"../a/1/x5_9.mp3?h=77e6f439","card":"../a/1/card.jpg?h=9259127c","scene":"../a/1/scene.jpg?h=eb7413cc","scene_kniga":"../a/1/scene_kniga.jpg?h=87e2f0da","w_abwab":"../a/1/w_abwab.jpg?h=7fdf0bd3","w_abyad":"../a/1/w_abyad.jpg?h=0d51a8f1","w_ahmar":"../a/1/w_ahmar.jpg?h=09bd5be0","w_akhdar":"../a/1/w_akhdar.jpg?h=f50e2446","w_alwan":"../a/1/w_alwan.jpg?h=c2cb2322","w_asfar":"../a/1/w_asfar.jpg?h=40e472bb","w_aswad":"../a/1/w_aswad.jpg?h=b5dccf69","w_azraq":"../a/1/w_azraq.jpg?h=60ca0a32","w_bab":"../a/1/w_bab.jpg?h=f6fe8a08","w_la_adri":"../a/1/w_la_adri.jpg?h=85c5bd9d","w_lawn":"../a/1/w_lawn.jpg?h=443e3d7d"};
 </script>
 <script>
 const D=LESSONS[N],K=KNIGA[N],$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1040,15 +1043,15 @@ function ruOf(ar){if(K.RU[ar])return K.RU[ar];const i=D.dialog.findIndex(d=>d[1]
  const n=norm(ar);if(!D.LAYLA)return '';if(/متي تزور/.test(n))return ruQ(ar);if(/(يوم|ليله|وسط)/.test(n))return ruAns(ar);return ''}
 function ruBtn(row,ruEl){const b=h('<button class="rub">Ру</button>');b.onclick=e=>{e.stopPropagation();ruEl.classList.toggle('show');b.classList.toggle('on')};return b}
 // строка: арабский текст в пузыре, ▶ (если есть звук), Ру
-function line(ar,{cls='',who='',aud='',ru}={}){ru=ru??ruOf(ar);
- const r=h(`<div class="ln ${cls}">${who?`<span class="who">${who}</span>`:''}<div class="bub">${AR(ar)}<div class="ru">${ru}</div></div></div>`);
+function line(ar,{cls='',who='',nm='',aud='',ru}={}){ru=ru??ruOf(ar);
+ const r=h(`<div class="ln ${cls}">${who?`<span class="who">${who}</span>`:''}<div class="bub">${nm?`<div class="nm ar">${nm}</div>`:''}${AR(ar)}<div class="ru">${ru}</div></div></div>`);
  if(aud)r.append(plBtn(aud,r));if(ru)r.append(ruBtn(r,$('.ru',r)));if(aud)r.querySelector('.bub').onclick=()=>{stopAll();play(aud,r)};return r}
 
 // ---------- задания ----------
 const R={};
 R.dialog=(box)=>{
  box.append(h(`<div class="scene"><img src="${A('scene')}" alt="${D.meta.sceneAlt}"></div>`));
- const lines=D.dialog.map(([who,ar],i)=>{const l=line(ar,{cls:D.dialogCls?.[i]||(i%2?'s2':'s1'),who:who.charAt(0),aud:'d_'+i,ru:D.dialogRu[i]});box.append(l);return l});
+ const lines=D.dialog.map(([who,ar],i)=>{const l=line(ar,{cls:D.dialogCls?.[i]||(i%2?'s2':'s1'),who:who.charAt(0),nm:who,aud:'d_'+i,ru:D.dialogRu[i]});box.append(l);return l});
  let rep=false;
  const all=()=>{box.classList.remove('blur');seq(lines.map((l,i)=>['d_'+i,l]),rep?3200:600)};
  return [{t:'▶ Весь диалог',gold:1,fn:all},

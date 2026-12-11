@@ -35,6 +35,7 @@ for d in sorted(glob.glob(f'{root}/lessons/urok*')):
         shutil.copy(f, f'{root}/docs/a/{n}/')
     A = assets(d, n)
     if 'scene' in A: SCENE[n] = A['scene']
+    if 'scene' in A and os.path.exists(f'{d}/img/card.jpg'): SCENE[n] = A['scene'].replace('scene.jpg', 'card.jpg')  # своя картинка для карточки на главной
     js = "const LESSONS={},KNIGA={};" + book + open(f'{d}/data.js', encoding='utf-8').read()
     if os.path.exists(f'{d}/kniga.js'): js += open(f'{d}/kniga.js', encoding='utf-8').read()
     js += f"console.log(JSON.stringify({{t:LESSONS[{n}].meta.t,p:(BOOK[{n}-1]||{{}}).p||'',hw:(LESSONS[{n}].HW||[]).map(p=>p.t),pages:KNIGA[{n}]?[...new Set(KNIGA[{n}].spreads.flatMap(s=>s.halves.map(x=>x.p)))]:null}}))"
