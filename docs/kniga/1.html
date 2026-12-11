@@ -99,7 +99,7 @@ img{display:block;max-width:100%}
 .ln.s1 .who{background:linear-gradient(180deg,#ffa24a,var(--spk1))}
 .ln.s2 .who{background:linear-gradient(180deg,#5b93e6,var(--spk2))}
 /* полное имя говорящего над репликой диалога (решение Джо 11.12) */
-.ln .bub .nm{font:700 14px var(--fa);line-height:1.2;margin:-2px 0 3px;opacity:.8}
+.ln .bub .nm{font:700 14px var(--fa);line-height:1.2;margin:-2px 0 6px;padding-bottom:5px;border-bottom:1.5px solid currentColor;border-bottom-color:color-mix(in srgb,currentColor 25%,transparent);opacity:.9}
 .ln.s1 .bub .nm{color:#b4560a}.ln.s2 .bub .nm{color:#2a5db0}
 .bub{min-width:0;padding:9px 18px 10px;border-radius:18px;transition:.25s;position:relative}
 .bub .ar{font-size:25px;line-height:1.55;display:block}
@@ -1044,14 +1044,14 @@ function ruOf(ar){if(K.RU[ar])return K.RU[ar];const i=D.dialog.findIndex(d=>d[1]
 function ruBtn(row,ruEl){const b=h('<button class="rub">Ру</button>');b.onclick=e=>{e.stopPropagation();ruEl.classList.toggle('show');b.classList.toggle('on')};return b}
 // строка: арабский текст в пузыре, ▶ (если есть звук), Ру
 function line(ar,{cls='',who='',nm='',aud='',ru}={}){ru=ru??ruOf(ar);
- const r=h(`<div class="ln ${cls}">${who?`<span class="who">${who}</span>`:''}<div class="bub">${nm?`<div class="nm ar">${nm}</div>`:''}${AR(ar)}<div class="ru">${ru}</div></div></div>`);
+ const r=h(`<div class="ln ${cls}">${who?`<span class="who">${who}</span>`:''}<div class="bub">${nm?`<div class="nm ar">${nm}:</div>`:''}${AR(ar)}<div class="ru">${ru}</div></div></div>`);
  if(aud)r.append(plBtn(aud,r));if(ru)r.append(ruBtn(r,$('.ru',r)));if(aud)r.querySelector('.bub').onclick=()=>{stopAll();play(aud,r)};return r}
 
 // ---------- задания ----------
 const R={};
 R.dialog=(box)=>{
  box.append(h(`<div class="scene"><img src="${A('scene')}" alt="${D.meta.sceneAlt}"></div>`));
- const lines=D.dialog.map(([who,ar],i)=>{const l=line(ar,{cls:D.dialogCls?.[i]||(i%2?'s2':'s1'),who:who.charAt(0),nm:who,aud:'d_'+i,ru:D.dialogRu[i]});box.append(l);return l});
+ const lines=D.dialog.map(([who,ar],i)=>{const l=line(ar,{cls:D.dialogCls?.[i]||(i%2?'s2':'s1'),nm:who,aud:'d_'+i,ru:D.dialogRu[i]});box.append(l);return l});
  let rep=false;
  const all=()=>{box.classList.remove('blur');seq(lines.map((l,i)=>['d_'+i,l]),rep?3200:600)};
  return [{t:'▶ Весь диалог',gold:1,fn:all},
