@@ -1288,20 +1288,29 @@ function numListen(box,x,targets,opts={}){const n=opts.count||x.key.length;let c
   if(!x.key){s.textContent=an(cur+1);s.classList.add('f');nb[cur].classList.add('used');return}
   if(x.key[cur]===t.k){s.textContent=an(cur+1);s.classList.add('f');t.el.classList.add('ok');nb[cur].classList.add('used');nb[cur].classList.remove('on');cur=-1;got++;upd()}
   else{t.el.classList.add('bad');setTimeout(()=>t.el.classList.remove('bad'),800)}}});
+ // книга 3 (Джо 12.12): «Слушать упражнение» — номер звучит и сразу становится выбранным, ребёнок тут же нажимает картинку.
+ // Запись ждёт ответа (с ключом — до верного ответа или 15 с, без ключа — 4 с), потом звучит следующий номер.
+ nb.run=async()=>{stopAll();const t=++tok;
+  for(let i=0;i<n;i++){if(t!==tok)return;if(nb[i].classList.contains('used'))continue;
+   nb.forEach(e=>e.classList.remove('on'));cur=i;nb[i].scrollIntoView({block:'nearest',behavior:'smooth'});
+   await play(x.id+'_'+i,nb[i]);if(t!==tok)return;if(!nb[i].classList.contains('used')&&cur===i)nb[i].classList.add('on');
+   const until=Date.now()+(x.key?15000:4000);
+   while(Date.now()<until||paused){if(t!==tok)return;if(x.key&&nb[i].classList.contains('used'))break;await sleep(150)}
+   if(!await wait(700,t))return}};
  return [nums,nb]}
 R.x3=(box)=>{const x=D.LX.find(l=>l.id==='x3');let got=0;const sc=h('<span class="sc"></span>');$('.exh',box).append(sc);const upd=()=>sc.textContent=got+' из '+x.items.length;upd();const rows=[];
  x.items.forEach((it,i)=>{const r=h(`<div class="abrow"><span class="num">${an(i+1)}</span></div>`);const p=plBtn(x.id+'_'+i);r.append(p);rows.push(p);
   [0,1].forEach(j=>{const c=h(`<button class="pick"><img src="${A('w_'+it[j])}" alt=""><span class="lt">${j?'ب':'أ'}</span></button>`);
    c.onclick=()=>{if(r.dataset.d)return;if((j?'b':'a')===it[2]){c.classList.add('ok');r.dataset.d=1;got++;upd()}else{c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),800)}};r.append(c)});box.append(r)});
  return [{t:'▶ Слушать упражнение',gold:1,fn:()=>seq(rows.map((p,i)=>[x.id+'_'+i,p]),3500)},{t:'⏸ Пауза',fn:b=>togglePause(b)},{t:'↺ Заново',fn:()=>rerender()}]};
-R.x4=(box)=>{const x=D.LX.find(l=>l.id==='x4');box.append(h('<div class="hint">Нажмите номер (звучит), потом картинку</div>'));const g=h('<div class="pgrid"></div>');
+R.x4=(box)=>{const x=D.LX.find(l=>l.id==='x4');box.append(h('<div class="hint">Нажми ▶ и слушай: прозвучал номер — сразу нажми картинку. Номер можно нажать и самому</div>'));const g=h('<div class="pgrid"></div>');
  const ts=x.pics.map(([l,k])=>{const e=h(`<button class="pick"><span class="lt">${l}</span><img src="${A('w_'+k)}" alt=""><div class="slot"></div></button>`);g.append(e);return {el:e,k}});
- const [nums,nb]=numListen(box,x,ts);box.append(g,nums);
- return [{t:'▶ Слушать упражнение',gold:1,fn:()=>seq(nb.map((b,i)=>[x.id+'_'+i,b]),4000)},{t:'⏸ Пауза',fn:b=>togglePause(b)},{t:'↺ Заново',fn:()=>rerender()}]};
+ const [nums,nb]=numListen(box,x,ts);box.append(nums,g);
+ return [{t:'▶ Слушать упражнение',gold:1,fn:()=>nb.run()},{t:'⏸ Пауза',fn:b=>togglePause(b)},{t:'↺ Заново',fn:()=>rerender()}]};
 R.x5=(box)=>{const x=D.LX.find(l=>l.id==='x5');const g=h('<div class="blob"></div>');
  const ts=D.BLOB.map(([k,c])=>{const e=h(`<button class="wchip" style="--c:${c}">${AR(W[k].w.replace(/[ٌُ]$/,''))}<div class="slot"></div></button>`);g.append(e);return {el:e,k}});
- const [nums,nb]=numListen(box,x,ts);box.append(g,nums);
- return [{t:'▶ Слушать упражнение',gold:1,fn:()=>seq(nb.map((b,i)=>[x.id+'_'+i,b]),3500)},{t:'⏸ Пауза',fn:b=>togglePause(b)},{t:'↺ Заново',fn:()=>rerender()}]};
+ const [nums,nb]=numListen(box,x,ts);box.append(nums,g);
+ return [{t:'▶ Слушать упражнение',gold:1,fn:()=>nb.run()},{t:'⏸ Пауза',fn:b=>togglePause(b)},{t:'↺ Заново',fn:()=>rerender()}]};
 R.x9=(box)=>{const x=D.LX.find(l=>l.id==='x9');const clock=x.pics[0].length>2;const c=h(clock?'<div class="clock"><div class="dial"></div><div class="hand"></div></div>':'<div class="pgrid" style="grid-template-columns:repeat(4,1fr)"></div>');
  const ts=x.pics.map(([l,k,ang])=>{const a=(ang||0)*Math.PI/180,px=50+38*Math.cos(a),py=50+38*Math.sin(a);
   const e=h(`<button class="pick" ${clock?`style="left:${px}%;top:${py}%"`:''}><span class="lt">${l}</span><img src="${A('w_'+k)||A(k)}" alt=""><div class="slot"></div></button>`);c.append(e);return {el:e,k}});
@@ -1803,9 +1812,9 @@ R.b3u1text=(box)=>{box.append(h(`<div class="b3u1-car"><img src="${A('b_mashina'
 // стр. ٧ упр. ٥–٦ — «номер → картинка» (без ключа проверяет учитель)
 const b3num=(box,id)=>{const x=D.LX.find(l=>l.id===id);const c=h('<div class="pgrid b3u1-pg"></div>');
  const ts=x.pics.map(([l,k])=>{const e=h(`<button class="pick"><span class="lt">${l}</span><img src="${A(k)}" alt=""><div class="slot"></div></button>`);c.append(e);return {el:e,k}});
- const [nums,nb]=numListen(box,x,ts,{count:x.count});box.append(h('<div class="hint">Нажмите номер (звучит фраза), потом картинку</div>'),nums,c);
+ const [nums,nb]=numListen(box,x,ts,{count:x.count});box.append(h('<div class="hint">Нажми ▶ и слушай: прозвучал номер — сразу нажми картинку. Номер можно нажать и самому</div>'),nums,c);
  if(!x.key)box.append(h('<div class="teach b3u1-tnote">Ключа пока нет: ребёнок ставит номер, учитель проверяет на слух.</div>'));
- return [{t:'▶ Все номера',gold:1,fn:()=>seq(nb.map((b,i)=>[id+'_'+i,b]),4000)},{t:'⏸ Пауза',fn:b=>togglePause(b)},{t:'↺ Заново',fn:()=>rerender()}]};
+ return [{t:'▶ Слушать упражнение',gold:1,fn:()=>nb.run()},{t:'⏸ Пауза',fn:b=>togglePause(b)},{t:'↺ Заново',fn:()=>rerender()}]};
 R.e5=b=>b3num(b,'e5');R.e6=b=>b3num(b,'e6');
 
 // стр. ١٠ نَشَاط — «Опрос класса»: имя, цвет дома, цвет двери. Ничего не сохраняется.
