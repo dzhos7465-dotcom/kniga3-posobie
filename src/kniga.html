@@ -917,10 +917,21 @@ body.kid .b3u1-tnote{display:none}
 .b3u1-tr{padding:8px;border-radius:14px;background:linear-gradient(180deg,#fff,#fbf4ea);box-shadow:var(--sh)}
 .b3u1-nm{display:flex;gap:6px;align-items:center}.b3u1-nm .num{font:700 16px var(--fa);color:var(--g)}
 .b3u1-nm input{width:100%;min-width:0;border:2px solid #f1dcc4;border-radius:10px;padding:6px 8px;font:700 15px var(--fr);background:#fff}
-.b3u1-tr .c1,.b3u1-tr .c2{display:flex;justify-content:center}
+.b3u1-tr .c1,.b3u1-tr .c2{display:flex;flex-direction:column;align-items:center;gap:6px}
+.b3u1-say1{font-size:20px;line-height:1.4;color:var(--g2);text-align:center;min-height:28px}
 .b3u1-out{grid-column:1/-1;font-size:20px;color:var(--g2);text-align:center;min-height:0}
+.b3u1-lab{display:none}
+@media (max-width:820px){.b3u1-hd{display:none}.b3u1-tr{grid-template-columns:1fr;gap:10px}.b3u1-nm{grid-column:auto}
+ .b3u1-tr .c1,.b3u1-tr .c2{padding-top:8px;border-top:1px dashed #f1dcc4}.b3u1-lab{display:block;font-size:17px;color:var(--g2)}
+ .b3u1-tr .b3u1-pal.sm{gap:8px}.b3u1-tr .b3u1-pal.sm .b3u1-dot{width:34px;height:34px}}
 @media (max-width:820px){.b3u1-ab{grid-template-columns:1fr}.b3u1-at{font-size:25px}.b3u1-obj svg{width:160px;height:144px}
- .b3u1-hd,.b3u1-tr{grid-template-columns:1fr 1fr}.b3u1-nm{grid-column:1/-1}.b3u1-hd span:first-child{grid-column:1/-1}.b3u1-pal.sm .b3u1-dot{width:24px;height:24px}.b3u1-pal.sm{gap:4px}}
+}
+
+/* книга 3 (Джо 12.12): строки текста ровно на линейках — линия под каждой строкой, а не фоновая сетка */
+.u5-note{background:#fff;padding:10px 18px 10px 34px}
+.u5-note .rl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;min-height:50px;margin:0;padding:8px 6px;border-radius:0;border-bottom:1px solid #dbe8f3;line-height:1.7}
+.u5-note .rl:last-child{border-bottom:0}
+.u5-note .rl .ru{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -1082,7 +1093,9 @@ R.x9=(box)=>{const x=D.LX.find(l=>l.id==='x9');const clock=x.pics[0].length>2;co
  return [{t:'▶ Слушать упражнение',gold:1,fn:()=>seq(nb.map((b,i)=>[x.id+'_'+i,b]),5000)},{t:'⏸ Пауза',fn:b=>togglePause(b)},{t:'↺ Заново',fn:()=>rerender()}]};
 R.pic76=(box)=>{box.classList.add('pic76');box.innerHTML=`<img src="${A('scene')}" alt="${D.meta.sceneAlt}">`;return []};
 function pairs(box,P){let g=0,cur=0;const model=h('<div class="model"></div>'),fr=h('<div class="frame"></div>');
- const gen=h('<span class="gen"><button class="chip on">мальчику</button><button class="chip">девочке</button></span>');$('.exh',box).append(gen);
+ const gen=h('<span class="gen"><button class="chip on">мальчику</button><button class="chip">девочке</button></span>');
+ // книга 3 (Джо 12.12): переключатель нужен, только если вопрос мальчику и девочке звучит по-разному
+ if(P.items.some(it=>it.q[0]!==it.q[1]||(it.r&&it.r[0]!==it.r[1])))$('.exh',box).append(gen);
  $$('.chip',gen).forEach((b,i)=>b.onclick=()=>{g=i;$$('.chip',gen).forEach((x,j)=>x.classList.toggle('on',j===i));draw()});
  box.append(model,fr);
  const cards=P.items.map((it,i)=>{const c=h(`<button class="fc"><img src="${A(it.img)}" alt=""><span class="ar">${it.lab||D.SUBW?.[it.img]||''}</span></button>`);c.onclick=()=>{cur=i;draw(true)};fr.append(c);return c});
@@ -1494,7 +1507,7 @@ R.u6mirror=(box)=>{const P=D.PAIRS[3];let g=0;const gen=h('<span class="gen"><bu
   const ans=h('<div class="u6-hid"></div>');ans.append(line(a,{cls:'s2',who:'ب'}));const op=h('<button class="chip">👁 Ответ</button>');op.onclick=()=>{ans.classList.add('show');op.remove();count(a)};st.append(op,ans)}
  show(0);return [{t:'Следующая пара ›',gold:1,fn:()=>show((cur+1)%P.items.length)}]};
 // حَاوِرْ زَمِيلَكَ (стр. ٥٧ упр. ٥): картинка комнаты, рамка слов, вопрос-сюрприз; сначала показать на картинке, потом ответить
-R.u6room=(box)=>{const P=D.PAIRS[4];let g=0,last=-1;const gen=h('<span class="gen"><button class="chip on">мальчику</button><button class="chip">девочке</button></span>');$('.exh',box).append(gen);
+R.u6room=(box)=>{const P=D.PAIRS[4];let g=0,last=-1;const gen=h('<span class="gen"><button class="chip on">мальчику</button><button class="chip">девочке</button></span>');if(P.items.some(it=>it.q[0]!==it.q[1]))$('.exh',box).append(gen);
  box.append(h(`<div class="u6-room"><img src="${A(P.img)}" alt="Комната: мальчики играют машинками"></div>`),h(`<div class="u6-bank">${P.wordBank.map(w=>`<span class="ar">${w}</span>`).join('<i>/</i>')}</div>`));
  const ch=h('<div class="chips"></div>'),st=h('<div></div>');box.append(ch,st);
  $$('.chip',gen).forEach((b,i)=>b.onclick=()=>{g=i;$$('.chip',gen).forEach((x,j)=>x.classList.toggle('on',j===i));show(last)});
@@ -1588,9 +1601,12 @@ R.b3u1survey=(box)=>{let g=0;const gen=h('<span class="gen"><button class="chip 
  $$('.chip',gen).forEach((b,i)=>b.onclick=()=>{g=i;$$('.chip',gen).forEach((x,j)=>x.classList.toggle('on',j===i));drawM()});drawM();
  const t=h(`<div class="b3u1-tbl"><div class="b3u1-hd"><span class="ar">الِاسْمُ</span><span class="ar">لَوْنُ الْبَيْتِ</span><span class="ar">لَوْنُ الْبَابِ</span></div></div>`);box.append(t);
  const pal=sel=>{const p=h('<div class="b3u1-pal sm"></div>');Object.entries(B3COL).forEach(([k,[w,col]])=>{const b=h(`<button class="b3u1-dot" style="--c:${col}" aria-label="${w}"></button>`);b.onclick=()=>{$$('.b3u1-dot',p).forEach(e=>e.classList.toggle('on',e===b));sel(k)};p.append(b)});return p};
- const add=()=>{const n=$$('.b3u1-tr',t).length+1;const r=h(`<div class="b3u1-tr"><div class="b3u1-nm"><span class="num">${an(n)}</span><input placeholder="Имя" maxlength="16" autocomplete="off"></div><div class="c1"></div><div class="c2"></div><div class="b3u1-out ar"></div></div>`);
-  const v={};const out=()=>{const o=$('.b3u1-out',r);o.innerHTML=(v.b?`لَوْنُ بَيْتِي ${B3COL[v.b][0]}.`:'')+(v.d?` لَوْنُ بَابِي ${B3COL[v.d][0]}.`:'');if(v.b&&v.d)count(o.textContent)};
-  $('.c1',r).append(pal(k=>{v.b=k;out();stopAll();play('a_'+k)}));$('.c2',r).append(pal(k=>{v.d=k;out();stopAll();play('a_'+k)}));t.append(r)};
+ const add=()=>{const n=$$('.b3u1-tr',t).length+1;const r=h(`<div class="b3u1-tr"><div class="b3u1-nm"><span class="num">${an(n)}</span><input placeholder="Имя" maxlength="16" autocomplete="off"></div><div class="c1"></div><div class="c2"></div></div>`);
+  // книга 3 (Джо 12.12): фраза о доме — под колонкой «цвет дома», о двери — под колонкой «цвет двери»
+  const s1=h('<div class="b3u1-say1 ar"></div>'),s2=h('<div class="b3u1-say1 ar"></div>');
+  $('.c1',r).append(h('<div class="b3u1-lab ar">لَوْنُ الْبَيْتِ</div>'));$('.c2',r).append(h('<div class="b3u1-lab ar">لَوْنُ الْبَابِ</div>'));
+  const v={};const out=()=>{s1.textContent=v.b?`لَوْنُ بَيْتِي ${B3COL[v.b][0]}.`:'';s2.textContent=v.d?`لَوْنُ بَابِي ${B3COL[v.d][0]}.`:''};
+  $('.c1',r).append(pal(k=>{v.b=k;out();count(s1.textContent);stopAll();play('a_'+k)}),s1);$('.c2',r).append(pal(k=>{v.d=k;out();count(s2.textContent);stopAll();play('a_'+k)}),s2);t.append(r)};
  for(let i=0;i<4;i++)add();
  return [{t:'＋ Ещё ученик',gold:1,fn:add},{t:'↺ Очистить',fn:()=>rerender()}]};
 // «подними руку» с пометкой неясных слогов (RAISE.sure: 0 — ответ проверяет учитель, ребёнок не получает ✕)

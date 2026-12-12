@@ -11,6 +11,11 @@ for f in glob.glob(f'{root}/tools/fonts/*.woff2'):
 book = open(f'{root}/lessons/book.js', encoding='utf-8').read()
 src = open(f'{root}/src/kniga.html', encoding='utf-8').read()
 def assets(d, n):
+    # одинаковое имя у картинки и звука ломает урок (звук подменяется картинкой) — остановить сборку
+    im = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(f'{d}/img/*')}
+    au = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(f'{d}/audio/*')}
+    if im & au:
+        raise SystemExit(f'Урок {n}: одинаковые имена картинки и звука: {sorted(im & au)}')
     A = {}
     for f in sorted(glob.glob(f'{d}/img/*') + glob.glob(f'{d}/audio/*')):
         name = os.path.basename(f)
