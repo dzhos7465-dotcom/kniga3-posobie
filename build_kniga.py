@@ -3,8 +3,17 @@
 src/glavnaya.html -> docs/kniga/index.html (главная книги).
 Отдельно от build.py: старый сайт (docs/index.html, docs/hw) не трогается.
 Картинки и звук берутся из docs/a/N/ (их кладёт build.py), адреса с ?h= — как в основном сайте."""
-import glob, hashlib, json, os, re, shutil, subprocess
+import glob, hashlib, json, os, re, shutil, subprocess, tempfile
 root = os.path.dirname(os.path.abspath(__file__))
+def run_node(js):
+    # код — через временный файл: в Windows команда не длиннее 32 767 знаков, а данные урока больше
+    fd, path = tempfile.mkstemp(suffix='.js')
+    try:
+        with open(fd, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(js)
+        return subprocess.run(['node', path], stdout=subprocess.PIPE, encoding='utf-8', check=True).stdout
+    finally:
+        os.remove(path)
 os.makedirs(f'{root}/docs/kniga/fonts', exist_ok=True)
 for f in glob.glob(f'{root}/tools/fonts/*.woff2'):
     shutil.copy(f, f'{root}/docs/kniga/fonts/')
@@ -44,7 +53,7 @@ for d in sorted(glob.glob(f'{root}/lessons/urok*')):
     js = "const LESSONS={},KNIGA={};" + book + open(f'{d}/data.js', encoding='utf-8').read()
     if os.path.exists(f'{d}/kniga.js'): js += open(f'{d}/kniga.js', encoding='utf-8').read()
     js += f"console.log(JSON.stringify({{t:LESSONS[{n}].meta.t,p:(BOOK[{n}-1]||{{}}).p||'',hw:(LESSONS[{n}].HW||[]).map(p=>p.t),pages:KNIGA[{n}]?[...new Set(KNIGA[{n}].spreads.flatMap(s=>s.halves.map(x=>x.p)))]:null}}))"
-    info = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
+    info = json.loads(run_node(js))
     if info['hw']: HWP[n] = info['hw']
     if not info['pages']:
         continue
@@ -53,7 +62,7 @@ for d in sorted(glob.glob(f'{root}/lessons/urok*')):
             f'const N={n},ASSET=' + json.dumps(A, ensure_ascii=False, separators=(',', ':')) + ';']
     title = f'Живая книга · урок {n} · {info["t"]}'
     meta = og(f'Урок {n} · {info["t"]}', f'Живая книга · книга 3 · {info["p"]}', f'{n}.html', f'{n}.jpg')
-    open(f'{root}/docs/kniga/{n}.html', 'w', encoding='utf-8').write(
+    open(f'{root}/docs/kniga/{n}.html', 'w', encoding='utf-8', newline='\n').write(
         src.replace('/*TITLE*/', title, 1).replace('/*META*/', meta, 1).replace('/*DATA*/', '\n'.join(data)))
     print(f'docs/kniga/{n}.html')
 # ---------- повторения «هَلْ تَذْكُرُونَ؟»: lessons/povtorK/{data.js,kniga.js,img,audio} -> docs/kniga/rK.html ----------
@@ -68,12 +77,12 @@ for d in sorted(glob.glob(f'{root}/lessons/povtor*')):
     A = assets(d, n)
     js = "const LESSONS={},KNIGA={};" + book + open(f'{d}/data.js', encoding='utf-8').read() + open(f'{d}/kniga.js', encoding='utf-8').read()
     js += f"const L=LESSONS[{json.dumps(n)}];console.log(JSON.stringify({{t:L.meta.t,ru:L.meta.ru,p:L.meta.p,pages:[...new Set(KNIGA[{json.dumps(n)}].spreads.flatMap(s=>s.halves.map(x=>x.p)))]}}))"
-    info = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
+    info = json.loads(run_node(js))
     REV[n] = {'pages': info['pages'], 'ru': info['ru'], 'p': info['p']}
     data = ['const LESSONS={},KNIGA={};', book, open(f'{d}/data.js', encoding='utf-8').read(), open(f'{d}/kniga.js', encoding='utf-8').read(),
             f'const N={json.dumps(n)},ASSET=' + json.dumps(A, ensure_ascii=False, separators=(',', ':')) + ';']
     meta = og(f'{info["ru"]} · {info["t"]}', f'Живая книга · книга 3 · {info["p"]}', f'{n}.html', f'{n}.jpg')
-    open(f'{root}/docs/kniga/{n}.html', 'w', encoding='utf-8').write(
+    open(f'{root}/docs/kniga/{n}.html', 'w', encoding='utf-8', newline='\n').write(
         src.replace('/*TITLE*/', f'Живая книга · {info["ru"]}', 1).replace('/*META*/', meta, 1).replace('/*DATA*/', '\n'.join(data)))
     print(f'docs/kniga/{n}.html')
 # ---------- домашка «живой книги»: LESSONS[N].DZ -> docs/kniga/dz/lN-i.html (src/domashka.html) ----------
@@ -87,7 +96,7 @@ for d in sorted(glob.glob(f'{root}/lessons/urok*')):
     if not os.path.exists(f'{d}/data.js'): continue
     js = "const LESSONS={};" + book + open(f'{d}/data.js', encoding='utf-8').read() + \
          f"const L=LESSONS[{n}];console.log(JSON.stringify({{dz:L.DZ||null,meta:L.meta,words:L.words.map(w=>({{k:w.k,w:w.w,ru:w.ru}})),dialog:L.dialog,wk:L.WEEK||null,prev:L.PREV||null}}))"
-    WL[n] = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
+    WL[n] = json.loads(run_node(js))
 for n, L in WL.items():
     if not L['dz']: continue
     d = f'{root}/lessons/urok{n}'
@@ -112,7 +121,7 @@ for n, L in WL.items():
                 f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">')
         data = 'const D=' + json.dumps(D, ensure_ascii=False, separators=(',', ':')) + ',P=' + json.dumps(P, ensure_ascii=False, separators=(',', ':')) + \
                ',A=' + json.dumps(A, ensure_ascii=False, separators=(',', ':')) + ',PV=' + json.dumps(PV, ensure_ascii=False, separators=(',', ':')) + ';'
-        open(f'{root}/docs/kniga/dz/{name}.html', 'w', encoding='utf-8').write(
+        open(f'{root}/docs/kniga/dz/{name}.html', 'w', encoding='utf-8', newline='\n').write(
             dzsrc.replace('/*TITLE*/', title).replace('/*META*/', meta).replace('/*DATA*/', data))
     print(f'docs/kniga/dz/l{n}-*.html', len(L['dz']))
 # ---------- экзамен «اِخْتِبَارٌ»: lessons/ekzamen/data.js + src/ekzamen.html -> docs/kniga/ekzamen.html и peresdacha.html ----------
@@ -121,8 +130,7 @@ for n, L in WL.items():
 EKZ = None
 if os.path.exists(f'{root}/lessons/ekzamen/data.js'):
     ed = open(f'{root}/lessons/ekzamen/data.js', encoding='utf-8').read()
-    refs = json.loads(subprocess.run(['node', '-e', ed + ";const r=new Set();EKZ.forEach(q=>q.v.forEach(v=>{['au','rau','rau2'].forEach(k=>v[k]&&r.add(v[k]));(v.o||[]).forEach(o=>/^\\d+\\//.test(o)&&r.add(o));(v.m||[]).forEach(p=>/^\\d+\\//.test(p[1])&&r.add(p[1]))}));console.log(JSON.stringify({r:[...r],min:EKZ_MINUTES,n:EKZ.length}))"],
-                                 capture_output=True, text=True, check=True).stdout)
+    refs = json.loads(run_node(ed + ";const r=new Set();EKZ.forEach(q=>q.v.forEach(v=>{['au','rau','rau2'].forEach(k=>v[k]&&r.add(v[k]));(v.o||[]).forEach(o=>/^\\d+\\//.test(o)&&r.add(o));(v.m||[]).forEach(p=>/^\\d+\\//.test(p[1])&&r.add(p[1]))}));console.log(JSON.stringify({r:[...r],min:EKZ_MINUTES,n:EKZ.length}))"))
     AL, EA = {}, {}
     for r in refs['r']:
         n, f = r.split('/')
@@ -134,7 +142,7 @@ if os.path.exists(f'{root}/lessons/ekzamen/data.js'):
     for mode, name, title, desc in [('exam', 'ekzamen', 'Экзамен · книга 3 · اِخْتِبَارٌ', f'{refs["n"]} вопросов · {refs["min"]} минут · уроки 1–8'),
                                     ('retake', 'peresdacha', 'Пересдача экзамена · книга 3 · اِخْتِبَارٌ', f'Пересдача · {refs["n"]} вопросов · {refs["min"]} минут')]:
         data = '\n'.join([book, ed, f"const MODE='{mode}',TEACH_H='{th}',ASSET=" + json.dumps(EA, ensure_ascii=False, separators=(',', ':')) + ';'])
-        open(f'{root}/docs/kniga/{name}.html', 'w', encoding='utf-8').write(
+        open(f'{root}/docs/kniga/{name}.html', 'w', encoding='utf-8', newline='\n').write(
             esrc.replace('/*TITLE*/', title, 1).replace('/*META*/', og(title, desc, f'{name}.html', f'{name}.jpg'), 1).replace('/*DATA*/', data, 1))
         print(f'docs/kniga/{name}.html')
     EKZ = 1
@@ -143,8 +151,7 @@ if os.path.exists(f'{root}/lessons/ekzamen/data.js'):
 PROBA = None
 if os.path.exists(f'{root}/lessons/proba/data.js'):
     pd = open(f'{root}/lessons/proba/data.js', encoding='utf-8').read()
-    prefs = json.loads(subprocess.run(['node', '-e', pd + ";const r=new Set();PROBA.forEach(q=>q.v.forEach(v=>{['au','rau','rau2'].forEach(k=>v[k]&&r.add(v[k]));(v.o||[]).forEach(o=>/^\\d+\\//.test(o)&&r.add(o));(v.m||[]).forEach(p=>/^\\d+\\//.test(p[1])&&r.add(p[1]))}));console.log(JSON.stringify({r:[...r],n:PROBA.length}))"],
-                                  capture_output=True, text=True, check=True).stdout)
+    prefs = json.loads(run_node(pd + ";const r=new Set();PROBA.forEach(q=>q.v.forEach(v=>{['au','rau','rau2'].forEach(k=>v[k]&&r.add(v[k]));(v.o||[]).forEach(o=>/^\\d+\\//.test(o)&&r.add(o));(v.m||[]).forEach(p=>/^\\d+\\//.test(p[1])&&r.add(p[1]))}));console.log(JSON.stringify({r:[...r],n:PROBA.length}))"))
     AL, PA = {}, {}
     for r in prefs['r']:
         n, f = r.split('/')
@@ -153,7 +160,7 @@ if os.path.exists(f'{root}/lessons/proba/data.js'):
         PA[r] = AL[n][f]
     title = 'Пробный экзамен · книга 3 · اِخْتِبَارٌ'
     data = '\n'.join([pd, 'const ASSET=' + json.dumps(PA, ensure_ascii=False, separators=(',', ':')) + ';'])
-    open(f'{root}/docs/kniga/proba.html', 'w', encoding='utf-8').write(
+    open(f'{root}/docs/kniga/proba.html', 'w', encoding='utf-8', newline='\n').write(
         open(f'{root}/src/proba.html', encoding='utf-8').read().replace('/*TITLE*/', title, 1)
         .replace('/*META*/', og(title, f'Пробуем вместе · {prefs["n"]} видов вопросов · 3 варианта', 'proba.html', 'proba.jpg'), 1).replace('/*DATA*/', data, 1))
     print('docs/kniga/proba.html')
@@ -162,5 +169,5 @@ g = open(f'{root}/src/glavnaya.html', encoding='utf-8').read()
 J = lambda o: json.dumps({str(k): v for k, v in o.items()}, ensure_ascii=False, separators=(',', ':'))
 g = g.replace('/*META*/', og('Живая книга · «العربية بين يدي أولادنا» · книга 3', 'Все уроки книги 3: слушай, смотри, читай', '', 'index.jpg'), 1)
 g = g.replace('/*DATA*/', book + f'\nconst KN={J(KN)},SCENE={J(SCENE)},HWP={J({**HWP, **DZP})},DZN={json.dumps(list(DZP))},REV={json.dumps(REV, ensure_ascii=False)},EKZON={1 if EKZ else 0},PROBAON={1 if PROBA else 0};')
-open(f'{root}/docs/kniga/index.html', 'w', encoding='utf-8').write(g)
+open(f'{root}/docs/kniga/index.html', 'w', encoding='utf-8', newline='\n').write(g)
 print('docs/kniga/index.html', list(KN), list(SCENE), list(HWP))
