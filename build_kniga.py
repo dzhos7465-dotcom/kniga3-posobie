@@ -86,7 +86,7 @@ for d in sorted(glob.glob(f'{root}/lessons/urok*')):
     n = int(re.search(r'urok(\d+)$', d).group(1))
     if not os.path.exists(f'{d}/data.js'): continue
     js = "const LESSONS={};" + book + open(f'{d}/data.js', encoding='utf-8').read() + \
-         f"const L=LESSONS[{n}];console.log(JSON.stringify({{dz:L.DZ||null,meta:L.meta,words:L.words.map(w=>({{k:w.k,w:w.w,ru:w.ru}})),dialog:L.dialog,wk:L.WEEK||null}}))"
+         f"const L=LESSONS[{n}];console.log(JSON.stringify({{dz:L.DZ||null,meta:L.meta,words:L.words.map(w=>({{k:w.k,w:w.w,ru:w.ru}})),dialog:L.dialog,wk:L.WEEK||null,prev:L.PREV||null}}))"
     WL[n] = json.loads(subprocess.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout)
 for n, L in WL.items():
     if not L['dz']: continue
@@ -96,6 +96,8 @@ for n, L in WL.items():
     if n - 1 in WL:
         pa = {k: '../' + v for k, v in assets(f'{root}/lessons/urok{n-1}', n - 1).items()}
         PV = [{'k': 'p_' + w['k'], 'w': w['w'], 'img': pa['w_' + w['k']], 'aud': pa['a_' + w['k']]} for w in WL[n - 1]['words'] if 'w_' + w['k'] in pa and 'a_' + w['k'] in pa]
+    elif L.get('prev'):  # урок 1 книги 3: прошлый урок — урок 8 книги 2; его картинки pv_*.jpg и звук pva_*.mp3 лежат в папке урока
+        PV = [{'k': 'p_' + w['k'], 'w': w['w'], 'ru': w.get('ru', ''), 'img': A['pv_' + w['k']], 'aud': A['pva_' + w['k']]} for w in L['prev'] if 'pv_' + w['k'] in A and 'pva_' + w['k'] in A]
     D = {'n': L['meta']['n'], 'num': n, 't': L['meta']['t'], 'ru': L['meta']['t'], 'words': L['words'], 'dialog': L['dialog'], 'wk': L.get('wk')}
     DZP[n] = [p['t'] for p in L['dz']]
     for i, P in enumerate(L['dz'], 1):
