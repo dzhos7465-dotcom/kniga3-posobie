@@ -429,15 +429,10 @@ b.u1-hc0{color:#d23a32}b.u1-hc1{color:#1f5fb8}
  box-shadow:0 1px 0 #fff inset,0 10px 28px rgba(0,0,0,.35);transform:rotate(-1.2deg);font-size:13px;line-height:1.45;transition:.25s}
 #note h5{margin:0 0 6px;font:900 11px var(--fr);letter-spacing:.08em;text-transform:uppercase;color:#a07800;display:flex;align-items:center;gap:6px}
 #note h5 button{margin-inline-start:auto;font-size:15px;color:#a07800}
-#note .tp{margin-bottom:8px}
+#note .tp{margin-bottom:0}
 #note .tp .ar{font-size:15px}
-#note .cn{display:flex;flex-wrap:wrap;gap:5px}
-#note .cn button{font-size:12px;font-weight:900;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(160,120,0,.25);display:flex;gap:4px;align-items:center;direction:ltr}
-#note .cn button .ar{font-size:14px}
-#note .cn button.full{background:linear-gradient(180deg,#c9f2d8,#9fe3bf)}
-#note .rs{font-size:11px;color:#a07800;margin-top:6px;text-decoration:underline}
 #note.min{width:auto;padding:8px 12px}
-#note.min .tp,#note.min .cn,#note.min .rs{display:none}
+#note.min .tp{display:none}
 body.kids #note{display:none}
 
 /* ---------- панель учителя ---------- */
@@ -451,6 +446,13 @@ body.kids #note{display:none}
 .bt.on{color:#2a1d00;background:linear-gradient(180deg,#fff,#f1ead7);box-shadow:inset 0 2px 0 #fff,0 3px 0 #b9ab85}
 .bt.done{color:#2a1d00;background:linear-gradient(180deg,#fff3c4,#ffd75a);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 4px 0 #c98400,0 0 18px rgba(255,194,26,.4)}
 .bt.ar2{width:48px;padding:0;font-size:20px}
+/* листание только кнопками (Джо 20.12): «дальше» слева, «назад» справа, как в арабской книге; свайпа нет */
+.bt.nv{flex:none;display:inline-flex;align-items:center;gap:8px;padding:0 16px}.bt.nv svg{width:10px;height:16px}
+#bar{min-width:0}
+@media (min-width:821px) and (max-width:1480px){#bar{gap:6px}#bar .bt{padding:0 9px;font-size:14px}#bar .ar2{padding:0}#bar .tg{font-size:13px;gap:6px}}
+/* узкий экран, вид учителя: кнопки задания отдельной строкой, чтобы «Назад» не уезжал за край */
+@media (min-width:821px) and (max-width:1330px){body.tch #bar{flex-wrap:wrap}body.tch #ctx{order:-1;flex:0 0 100%}body.tch #ctx:empty{display:none}body.tch #note{bottom:150px}}
+.bt.nv:disabled{opacity:.35;pointer-events:none}
 .tg{display:flex;align-items:center;gap:10px;color:#f3d6bd;font-size:14px;font-weight:900;white-space:nowrap}
 .sw{width:50px;height:28px;border-radius:999px;background:rgba(0,0,0,.35);box-shadow:inset 0 2px 4px rgba(0,0,0,.4);position:relative;transition:.2s}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,#fff,#e8e2d0);box-shadow:0 2px 4px rgba(0,0,0,.3);transition:.2s}
@@ -559,13 +561,14 @@ body.tch #tchip{display:block}
  .acts .bt.gold{color:#2a1d00;background:linear-gradient(180deg,#ffd75a,var(--gold) 50%,var(--gold2));box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 3px 0 #b97900}
  .acts .bt.on{color:#fff;background:linear-gradient(180deg,#f79a3a,var(--g2))}
  #bar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:25;padding:8px;gap:8px;background:rgba(70,32,8,.92);backdrop-filter:blur(10px)}
- /* книга 3 (Джо 11.12): на телефоне вместо полосы — отдельные кнопки по углам: «дальше» › слева внизу, «назад» ‹ (и 🔔) справа внизу; стрелка = куда сдвигается страница (12.12); при прокрутке вниз прячутся */
+ /* книга 3 (Джо 11.12): на телефоне вместо полосы — отдельные кнопки по углам: «дальше» слева внизу, «назад» (и 🔔) справа внизу; при прокрутке вниз прячутся */
  #bar{left:12px;right:12px;padding:0;gap:8px;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;pointer-events:none;transition:transform .28s ease,opacity .28s ease}
  #bar>*{pointer-events:auto}
  #bar .sp{display:none}
  #bar #next{order:-1;margin-right:auto}
  #bar .bt{color:#fff;background:linear-gradient(180deg,#8a4614,#4f2408);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px rgba(40,15,0,.35)}
  #bar #sfx{width:44px;opacity:.9}
+ #bar .nv:disabled{visibility:hidden}
  #bar.k3hide{transform:translateY(140%);opacity:0;pointer-events:none}
  #ctx,.bz,.bh{display:none!important}
  .bt{height:44px;font-size:14px;padding:0 12px}
@@ -1001,14 +1004,14 @@ body.kid .b3u1-tnote{display:none}
  <header id="top"></header>
  <main id="stage"><div id="book"></div></main>
  <footer id="bar">
+  <button class="bt nv" id="next"><svg viewBox="0 0 10 16"><path d="M8 2L2 8L8 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Дальше</button>
   <div id="ctx"></div><div class="sp"></div>
   <button class="bt ar2" id="sfx" title="Звуки нажатий и ответов">🔔</button>
-  <button class="bt ar2" id="prev" title="Назад">‹</button>
   <label class="tg"><span>Перевод детям</span><button class="sw" id="ruSw" aria-label="Перевод детям"></button></label>
   <button class="bt bz" id="zak">🎯 Закрепить</button>
   <button class="bt bh" id="tch">📖 Учителю</button>
   <button class="bt" id="done">✓ Пройдено</button>
-  <button class="bt ar2" id="next" title="Дальше">›</button>
+  <button class="bt nv" id="prev">Назад<svg viewBox="0 0 10 16"><path d="M2 2L8 8L2 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  </footer>
 </div>
 <div id="note"></div>
@@ -1379,13 +1382,12 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const DIG='٠١٢٣٤٥٦٧٨٩',an=n=>String(n).replace(/\d/g,d=>DIG[d]);
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('k3'+N+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('k3'+N+k,JSON.stringify(v))}catch(e){}}};
 
-// ---------- нормализация и счётчик повторов (цель — 40 за занятие) ----------
+// ---------- нормализация и слова на странице ----------
 const norm=s=>s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
-// шаблоны слов для счётчика: KNIGA[N].PAT {ключ слова: 'регулярка по тексту без огласовок'}; без него — из самих слов урока
+// шаблоны слов (для «Закрепить»): KNIGA[N].PAT {ключ слова: 'регулярка по тексту без огласовок'}; без него — из самих слов урока
 const PAT=Object.fromEntries(K.PAT?Object.entries(K.PAT).map(([k,v])=>[k,new RegExp(v,'g')]):(D.words||[]).map(w=>{let b=norm(w.w).replace(/[^\u0621-\u064A]/g,'').replace(/^ال/,'');if(b.endsWith('ه'))b=b.slice(0,-1)+'[هت]';return [w.k,new RegExp(b,'g')]}));
-const today=new Date().toISOString().slice(0,10);
-let CNT=LS.get('cnt',{});if(CNT.d!==today)CNT={d:today,c:{}};
-function count(text,mult=1){if(!text)return;const t=norm(text);let ch=0;for(const k in PAT){const m=t.match(PAT[k]);if(m){CNT.c[k]=(CNT.c[k]||0)+m.length*mult;ch=1}}if(ch){LS.set('cnt',CNT);drawNote()}}
+// счётчика повторов больше нет (Джо 20.12); count() оставлена пустой, её вызывают готовые задания
+function count(){}
 function wordsIn(el){const t=norm(el.textContent);return Object.keys(PAT).filter(k=>{PAT[k].lastIndex=0;return t.match(PAT[k])})}
 
 // ---------- звук ----------
@@ -2308,6 +2310,7 @@ function rerender(){const y=$$('.pg').map(p=>p.scrollTop);render();$$('.pg').for
 function go(p){const d=PAGES.indexOf(p)-PAGES.indexOf(cur);cur=p;LS.set('pg',p);render();if(d)FX.turn(d)}
 try{localStorage.setItem('k3Last',N)}catch(e){}
 function step(d){if(isPhone()){const i=PAGES.indexOf(cur)+d;if(PAGES[i]&&isOpen(PAGES[i]))go(PAGES[i])}else{const s=spreadOf(cur)+d;if(SP[s]&&isOpen(SP[s].halves[0].p))go(SP[s].halves[0].p)}}
+{const r0=render;render=function(){r0();const v=viewPages();$('#prev').disabled=v.includes(PAGES[0]);$('#next').disabled=v.includes(PAGES[PAGES.length-1])}}
 $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1);if(e.key==='Escape')closeOv()});
 $('#ruSw').onclick=()=>{const on=document.body.classList.toggle('ruon');$('#ruSw').classList.toggle('on',on)};
@@ -2316,15 +2319,10 @@ matchMedia('(max-width:820px)').addEventListener('change',render);
 
 // ---------- заметка учителю ----------
 let noteMin=LS.get('noteMin',false);
-function drawNote(){const n=$('#note');if(!activeEx){n.innerHTML='';return}
- const tip=K.TIP[activeEx]||'';const bx=$(`.ex[data-id="${activeEx}"]`);const ws=bx?wordsIn(bx):[];
+function drawNote(){const n=$('#note'),tip=K.TIP[activeEx];n.style.display=tip?'':'none';if(!tip){n.innerHTML='';return}
  n.className=noteMin?'min':'';
- n.innerHTML=`<h5>📌 Заметка учителю<button title="Свернуть">${noteMin?'▢':'–'}</button></h5><div class="tp">${tip.replace(/([؀-ۿ][؀-ۿً-ْ\s،؟]*[؀-ۿً-ْ])/g,'<span class="ar">$1</span>')}</div>
- <div class="cn">${ws.map(k=>`<button data-k="${k}" class="${(CNT.c[k]||0)>=40?'full':''}" title="+1, если слово сказали вы или дети">${AR(W[k].w.replace(/^ال/,'').replace(/[ٌُ]$/,''))} ${CNT.c[k]||0}/40</button>`).join('')}</div>
- <button class="rs">обнулить счётчик</button>`;
- $('h5 button',n).onclick=()=>{noteMin=!noteMin;LS.set('noteMin',noteMin);drawNote()};
- $$('.cn button',n).forEach(b=>b.onclick=()=>{CNT.c[b.dataset.k]=(CNT.c[b.dataset.k]||0)+1;LS.set('cnt',CNT);drawNote()});
- $('.rs',n).onclick=()=>{if(confirm('Обнулить счётчик слов за сегодня?')){CNT={d:today,c:{}};LS.set('cnt',CNT);drawNote()}}}
+ n.innerHTML=`<h5>📌 Заметка учителю<button title="${noteMin?'Развернуть':'Свернуть'}">${noteMin?'▢':'–'}</button></h5><div class="tp">${tip.replace(/([؀-ۿ][؀-ۿً-ْ\s،؟]*[؀-ۿً-ْ])/g,'<span class="ar">$1</span>')}</div>`;
+ $('h5 button',n).onclick=()=>{noteMin=!noteMin;LS.set('noteMin',noteMin);drawNote()}}
 
 // ---------- окна: закрепить, учителю ----------
 function openOv(html){$('#win').innerHTML='<button class="x" title="Закрыть">✕</button>'+html;$('#ov').classList.add('show');$('#win .x').onclick=closeOv}
@@ -2402,20 +2400,6 @@ const FX=(()=>{let ctx=null,on=true,lastUser=-1e9,lastOk=0,lastBad=0,pend=false;
   if(end||y<last-6)bar.classList.remove('k3hide');else if(y>last+6&&y>80)bar.classList.add('k3hide');last=y};
  document.addEventListener('scroll',on,{capture:true,passive:true})})();
 
-// книга 3: листание свайпом. Как в арабской книге: палец слева направо — следующая страница, справа налево — назад.
-// Телефон и планшет — касание; компьютер — горизонтальный жест двумя пальцами по тачпаду.
-(()=>{const busy=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable],#ov,#note,.pgb,#rail,[data-noswipe]');
- let x0=null,y0=0,t0=0,tg=null;
- addEventListener('touchstart',e=>{if(e.touches.length!==1||busy(e.target)){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();tg=e.target},{passive:true});
- addEventListener('touchend',e=>{if(x0==null)return;const c=e.changedTouches[0],dx=c.clientX-x0,dy=c.clientY-y0;x0=null;
-  if(Date.now()-t0>700||Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.8)return;
-  if(getSelection&&String(getSelection()).length)return;step(dx>0?1:-1)},{passive:true});
- let acc=0,lock=0,tm;
- addEventListener('wheel',e=>{if(busy(e.target)||Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5)return;
-  if(Date.now()<lock)return;acc+=e.deltaX;clearTimeout(tm);tm=setTimeout(()=>acc=0,250);
-  if(Math.abs(acc)>140){step(acc<0?1:-1);acc=0;lock=Date.now()+900}},{passive:true});
- // стрелка показывает, куда сдвигается страница (Джо 12.12): «дальше» › — страница уходит вправо, как в арабской книге и как при свайпе вправо; «назад» ‹ — влево
-})();
 </script>
 </body>
 </html>
