@@ -569,6 +569,7 @@ body.tch #tchip{display:block}
  #bar .bt{color:#fff;background:linear-gradient(180deg,#8a4614,#4f2408);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 16px rgba(40,15,0,.35)}
  #bar #sfx{width:44px;opacity:.9}
  #bar .nv:disabled{visibility:hidden}
+ body.tch #bar .nv span{display:none}body.tch #bar .nv{width:48px;padding:0;justify-content:center} /* у учителя в полосе ещё «Пройдено» и перевод: остаются одни стрелки */
  #bar.k3hide{transform:translateY(140%);opacity:0;pointer-events:none}
  #ctx,.bz,.bh{display:none!important}
  .bt{height:44px;font-size:14px;padding:0 12px}
@@ -1004,14 +1005,14 @@ body.kid .b3u1-tnote{display:none}
  <header id="top"></header>
  <main id="stage"><div id="book"></div></main>
  <footer id="bar">
-  <button class="bt nv" id="next"><svg viewBox="0 0 10 16"><path d="M8 2L2 8L8 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Дальше</button>
+  <button class="bt nv" id="next" aria-label="Дальше"><svg viewBox="0 0 10 16"><path d="M8 2L2 8L8 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Дальше</span></button>
   <div id="ctx"></div><div class="sp"></div>
   <button class="bt ar2" id="sfx" title="Звуки нажатий и ответов">🔔</button>
   <label class="tg"><span>Перевод детям</span><button class="sw" id="ruSw" aria-label="Перевод детям"></button></label>
   <button class="bt bz" id="zak">🎯 Закрепить</button>
   <button class="bt bh" id="tch">📖 Учителю</button>
   <button class="bt" id="done">✓ Пройдено</button>
-  <button class="bt nv" id="prev">Назад<svg viewBox="0 0 10 16"><path d="M2 2L8 8L2 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="bt nv" id="prev" aria-label="Назад"><span>Назад</span><svg viewBox="0 0 10 16"><path d="M2 2L8 8L2 14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
  </footer>
 </div>
 <div id="note"></div>
