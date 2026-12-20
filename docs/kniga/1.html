@@ -89,6 +89,13 @@ img{display:block;max-width:100%}
 .rub.on{background:linear-gradient(180deg,#5b3418,#33190a);color:#fff;box-shadow:0 2px 0 #1a0c04}
 .ru{display:none;direction:ltr;text-align:right;font-size:14px;color:#5d6b5a;margin-top:4px;font-weight:800}
 .ru.show,body.ruon .ru{display:block}
+/* книга 3: перевод задания по нажатию на значок (b3ht), строка «как выполнять» (b3how), видео над диалогом (b3vid) */
+.b3ht{flex:none;height:38px;padding:0 12px;border-radius:999px;font-size:19px;line-height:1;letter-spacing:3px;display:inline-flex;align-items:center;background:linear-gradient(180deg,#fff,#f1ecdf);box-shadow:0 2px 0 #d9d0bb,0 5px 12px rgba(40,30,10,.1);cursor:pointer}
+.b3ht:active{transform:translateY(2px)}.b3ht.on{background:linear-gradient(180deg,#5b3418,#33190a);box-shadow:0 2px 0 #1a0c04}
+.exh .b3htr{order:9;flex-basis:100%;display:none;direction:ltr;text-align:right;font:900 17px/1.35 var(--fr);color:var(--g2);margin-top:-4px}.exh .b3htr.show{display:block}
+.b3how{direction:ltr;text-align:right;font-size:14px;line-height:1.35;color:var(--mute);margin:-6px 0 12px}
+.b3vid{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 8px;margin:0 0 14px;border-radius:999px;direction:ltr;text-decoration:none;font:900 16px var(--fr);color:var(--g2);background:linear-gradient(180deg,#fff,#fdeedc);box-shadow:inset 0 1px 0 #fff,0 3px 0 #e9cfa9,0 8px 16px rgba(40,30,10,.12)}
+.b3vid:active{transform:translateY(2px)}.b3vid i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffa24a,var(--g));color:#fff}.b3vid svg{width:15px;height:15px;fill:currentColor;margin-left:2px}
 
 /* ---------- диалог ---------- */
 .scene{border-radius:var(--r2);overflow:hidden;box-shadow:var(--sh);margin-bottom:18px;background:#fff;position:relative}
@@ -1024,6 +1031,7 @@ const BOOK=[
 // Картинки слов — из видео издателя «Book 3 - Unit 1», сцена — скан стр. ١ после Upscayl.
 LESSONS[1]={
  meta:{n:'١',t:'الْأَلْوَانُ «١»',ru:'Урок 1 · страницы 1–10',p:'стр. 1–10',c:'#2f8fd0',
+  video:'mhVJ7plGAlg', // YouTube, таблица подтверждена Джо 20.12
   sceneAlt:'Мухаммад красит домики, Салих показывает на синий домик'},
  words:[
   {k:'bab',w:'بَابٌ',ru:'дверь'},{k:'abwab',w:'أَبْوَابٌ',ru:'двери'},
@@ -1412,9 +1420,66 @@ function line(ar,{cls='',who='',nm='',aud='',ru}={}){ru=ru??ruOf(ar);
  const r=h(`<div class="ln ${cls}">${who?`<span class="who">${who}</span>`:''}<div class="bub">${nm?`<div class="nm ar">${nm}:</div>`:''}${AR(ar)}<div class="ru">${ru}</div></div></div>`);
  if(aud)r.append(plBtn(aud,r));if(ru)r.append(ruBtn(r,$('.ru',r)));if(aud)r.querySelector('.bub').onclick=()=>{stopAll();play(aud,r)};return r}
 
+// ---------- перевод заданий: один словарь на все уроки: арабская фраза → [значки действий, перевод] ----------
+// 👁️ смотреть, читать · 👂 слушать · 👄 повторять, говорить · ✏️ писать · 🔗 соединить · 👆 выбрать
+// Ключ пишем без запятых: «اِسْتَمِعْ، وَأَعِدْ» и «اِسْتَمِعْ وَأَعِدْ» — одно задание. Новый урок: добавь сюда только новые фразы.
+const B3HT={
+ 'اُنْظُرْ وَاسْتَمِعْ وَأَعِدْ':['👁️👂👄','Смотри, слушай и повторяй'],
+ 'اِسْتَمِعْ وَأَعِدْ':['👂👄','Слушай и повторяй'],
+ 'اِسْتَمِعْ وَلَاحِظْ':['👂👁️','Слушай и замечай'],
+ 'اُدْرُسْ وَلَاحِظْ':['👁️','Изучи и заметь'],
+ 'اِسْتَمِعْ وَضَعْ (✓)':['👂👆','Слушай и поставь ✓'],
+ 'اِسْتَمِعْ وَضَعِ الرَّقْمَ الصَّحِيحَ':['👂👆','Слушай и поставь правильный номер'],
+ 'أَشِرْ إِلَى مَا تَسْمَعُ':['👂👆','Покажи то, что слышишь'],
+ 'ضَعْ (✓) بِجَانِبِ الْكَلِمَةِ الَّتِي تَسْمَعُهَا ثُمَّ انْطِقِ الْكَلِمَتَيْنِ':['👂👆👄','Поставь ✓ рядом со словом, которое слышишь, потом произнеси оба слова'],
+ 'اِسْتَمِعْ إِلَى سُورَةِ النَّاسِ. كَمْ شَدَّةً فِيهَا؟':['👂👆','Послушай суру «ан-Нас». Сколько в ней шадд?'],
+ 'صِلْ':['🔗','Соедини'],
+ 'صَحِيحٌ أَمْ لَا؟':['👁️👆','Верно или нет?'],
+ 'هَذَا أَمْ هَذِهِ؟':['👁️👆','Этот или эта?'],
+ 'شَجَرَةُ الْعَائِلَةِ':['👁️👆','Семейное дерево'],
+ 'هَاتِ جُمْلَةً كَمَا فِي الْمِثَالِ':['👆👄','Составь предложение, как в примере'],
+ 'تَبَادَلِ السُّؤَالَ وَالْجَوَابَ مَعَ زَمِيلِكَ':['👄','Спрашивайте и отвечайте с товарищем по очереди'],
+ 'تَبَادَلِ الْحِوَارَ مَعَ زَمِيلِكَ كَمَا فِي الْمِثَالِ':['👄','Разыграй диалог с товарищем, как в примере'],
+ 'حَاوِرْ زَمِيلَكَ حَوْلَ الصُّورَةِ':['👁️👄','Поговори с товарищем о картинке'],
+ 'تَكَلَّمْ عَنِ الصُّورَةِ':['👁️👄','Расскажи о картинке'],
+ 'اِسْأَلْ زَمِيلَكَ عَنْ لَوْنِ بَيْتِهِ وَلَوْنِ بَابِهِ':['👄','Спроси товарища, какого цвета его дом и его дверь'],
+ 'اِقْرَأْ':['👁️','Читай'],
+ 'اِقْرَأْ وَاكْتُبْ':['👁️✏️','Прочитай и напиши'],
+ 'اِقْرَأْ وَصِلْ بَيْنَ السُّؤَالِ وَالْجَوَابِ':['👁️🔗','Прочитай и соедини вопрос с ответом'],
+ 'اِقْرَأْ وَصِلْ بَيْنَ الْجُمْلَةِ وَالصُّورَةِ':['👁️🔗','Прочитай и соедини предложение с картинкой'],
+ 'اِقْرَأْ وَاخْتَرِ الْكَلِمَةَ الْمُنَاسِبَةَ':['👁️👆','Прочитай и выбери подходящее слово'],
+ 'اِقْرَأْ وَضَعْ (✕) أَمَامَ الْجُمْلَةِ الْمُخْتَلِفَةِ':['👁️👆','Прочитай и поставь ✕ у предложения, которое отличается'],
+ 'اِقْرَأْ وَأَجِبْ بِـ (✓) أَوْ (✕)':['👁️👆','Прочитай и ответь: ✓ или ✕'],
+ 'أَوْجِدِ الْفُرُوقَاتِ التِّسْعَةَ':['👁️👆','Найди девять отличий']};
+// как выполнять задание на сайте (видно всегда). Здесь только задания без своей строки .hint
+const B3HOW={
+ dialog:'Нажми ▶ у реплики, послушай и повтори',
+ words:'Нажми на картинку, послушай слово и повтори',
+ x3:'Нажми ▶ у номера, послушай и выбери картинку',
+ x5:'Нажми «▶ Слушать упражнение»: прозвучал номер — сразу нажми слово',
+ tree:'Посмотри на стрелки. Потом открой «Где мой…?» и «Правда или нет?»',
+ p1:'Нажми на картинку, задай вопрос и ответь по образцу',
+ p2:'Нажми на картинку, задай вопрос и ответь по образцу',
+ u6room:'Нажми на номер: появится вопрос о картинке',
+ u1towers:'Нажми на слово, послушай и повтори',
+ b3u1ab:'Нажми ▶ у номера, послушай и выбери слово. Потом прочитай вслух оба',
+ b3u2abc:'Нажми ▶ у номера, послушай и выбери слово',
+ u1ayat:'Нажми ▶ у аята, послушай и повтори',
+ u5read:'Прочитай фразу вслух, потом нажми на неё: откроется картинка',
+ qa:'Нажми на вопрос, потом на его ответ',
+ b3u1text:'Прочитай текст, потом выбери слово в каждом вопросе',
+ b3u2text:'Прочитай текст, потом выбери ✓ или ✕',
+ u2odd:'Прочитай предложения и нажми на то, которое отличается',
+ let:'Прочитай слова вслух и перепиши их в тетрадь',
+ b3u1survey:'Впиши имя, спроси и выбери цвет дома и цвет двери'};
+function b3head(box,id,e){const x=box.querySelector('.exh'),t=B3HT[(e.t||'').replace(/،/g,'')];if(!x)return;
+ if(t){const b=h(`<button class="b3ht" aria-label="Перевод задания">${t[0]}</button>`),r=h(`<div class="b3htr">${t[1]}</div>`);b.onclick=()=>{r.classList.toggle('show');b.classList.toggle('on')};$('h2',x).after(b);x.append(r)}
+ if(B3HOW[id])x.after(h(`<div class="b3how">${B3HOW[id]}</div>`))}
+
 // ---------- задания ----------
 const R={};
 R.dialog=(box)=>{
+ if(D.meta.video)box.append(h(`<a class="b3vid" href="https://www.youtube.com/watch?v=${D.meta.video}" target="_blank" rel="noopener"><i>${PLAY}</i>Видео урока</a>`));
  box.append(h(`<div class="scene${D.sceneTall?' b3u2-tall':''}"><img src="${A('scene')}" alt="${D.meta.sceneAlt}"></div>`));
  const lines=D.dialog.map(([who,ar],i)=>{const l=line(ar,{cls:D.dialogCls?.[i]||(i%2?'s2':'s1'),nm:who,aud:'d_'+i,ru:D.dialogRu[i]});box.append(l);return l});
  let rep=false;
@@ -2223,6 +2288,7 @@ function render(){stopAll();const book=$('#book');book.innerHTML='';acts={};acti
    if(e.t)box.append(h(`<div class="exh">${e.tag?`<span class="tag">${e.tag}</span>`:''}${e.n?`<span class="exn">${e.n}</span>`:''}<h2>${e.t}</h2>${e.sub?`<span class="sub">${e.sub}</span>`:''}</div>`));
    pg.append(box);const a=(R[(K.FN||{})[id]]||R[id])(box,id)||[];acts[id]=a;
    if(a.length){const ac=h('<div class="acts"></div>');a.forEach(x=>ac.append(actBtn(x)));box.querySelector('.exh')?box.querySelector('.exh').after(ac):box.prepend(ac)}
+   b3head(box,id,e);
    box.addEventListener('pointerdown',()=>setActive(id),true)});
   pg.append(h(`<div class="pno"><span>${hf.p}</span></div>`))});
  // заголовок на телефоне и лента страниц
