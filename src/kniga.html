@@ -1006,6 +1006,7 @@ body.kid .b3u3-say{display:none}
 .b3u3-hz{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.b3u3-hc{padding:8px;border-radius:18px;background:#fff;box-shadow:var(--sh)}
 .b3u3-hh{text-align:center;padding:4px;border-radius:12px;color:#fff;background:linear-gradient(180deg,#f79a3a,var(--g2))}.b3u3-hh .ar{font-size:21px}.b3u3-hh small{display:block;direction:ltr;font:800 14px var(--fr)}
 .b3u3-hr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.b3u3-hr>*{display:grid;place-items:center;min-height:46px;border-radius:12px}.b3u3-hr button{background:#fdf6ea}.b3u3-hr button+button,.b3u3-hr i+button{background:#fdeedc}.b3u3-hr .ar{font-size:23px;white-space:nowrap}.b3u3-hr i{font-style:normal;color:var(--mute)}.b3u3-hr .on{box-shadow:0 0 0 3px var(--gold)}
+.b3u3-nl{direction:ltr;margin-top:12px;text-align:center;font-size:15px;font-weight:800;color:#8a7a70}.b3u3-nl .b3u3-nw{font-size:24px;color:var(--ink)}
 .b3u3-nw{cursor:pointer;border-bottom:4px dotted var(--gold);padding:0 2px}
 .b3u3-card{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:60;width:min(520px,calc(100vw - 24px));padding:14px 56px 14px 18px;border-radius:20px;background:linear-gradient(180deg,#fff,#fff1da);box-shadow:0 0 0 3px var(--gold),0 18px 50px rgba(40,20,0,.45);direction:ltr;text-align:left;font:800 17px/1.5 var(--fr);color:var(--ink)}
 .b3u3-card .big3{font-size:32px}.b3u3-card .kin{display:inline-block;margin-left:6px;padding:2px 12px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px var(--line)}.b3u3-card .ar{font-size:24px}.b3u3-card .x3{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:12px;background:#f3e4cd;font-size:18px}
@@ -1126,6 +1127,8 @@ const B3HT={
  'اِقْرَأْ وَأَجِبْ بِـ (✓) أَوْ (✕)':['👁️👆','Прочитай и ответь: ✓ или ✕'],
  'تَبَادَلِ السُّؤَالَ وَالْجَوَابَ مَعَ زَمِيلِكَ كَمَا فِي الْمِثَالِ':['👄','Спрашивайте и отвечайте с товарищем по очереди, как в примере'],
  'أَمَامَ أَمْ خَلْفَ؟':['👁️👆','Перед или за?'],
+ 'مَنْ يُرِيدُ؟':['👄👆','Кто хочет?'],
+ 'مَنْ؟':['👁️👆','О ком?'],
  'مَنْ يَفْعَلُ؟':['👄👆','Кто делает?'],
  'مَنْ؟ مَاذَا؟':['👁️👆','О ком? О чём?'],
  'هَاتِ جُمَلًا كَمَا فِي الْمِثَالِ':['👄','Составь предложения, как в примере'],
@@ -1787,14 +1790,15 @@ R.b3u2rod=(box)=>{const Q=D.ROD;let i=0,got=0;const done={};const sc=h('<span cl
   [[bm,0,!f],[bf,1,f]].forEach(([b,k,ok])=>{b.className='b3u2-bt'+(d&&ok?' ok':'');b.disabled=!!d;b.innerHTML=AR(B3C2[c][k]);
    b.onclick=()=>{if(ok){done[i]=1;got++;upd();count(phrase(o,c));draw();say()}else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),700);
     $('.b3u2-why',st).innerHTML=f?`Посмотри на конец слова: там <span class="ar">ـة</span>`:`Посмотри на конец слова: там нет <span class="ar">ـة</span>`}}})}
+ box.append(b3say('Если слово кончается на ـة, говорим هَذِهِ и حَمْرَاءُ. Если нет — هَذَا и أَحْمَرُ. По-русски мяч — он, а по-арабски كُرَةٌ — она. Смотрим только на арабское слово.'));
  draw();return [{t:'Следующий предмет ›',gold:1,fn:()=>{let j=i,k=0;do{j=(j+1)%Q.length;k++}while(done[j]&&k<Q.length);i=j;draw()}},{t:'🔊 Послушать',fn:()=>{if(done[i])say();else{stopAll();play('a_'+Q[i][0],st)}}},{t:'↺ Заново',fn:()=>rerender()}]};
 
 // стр. ١٤–١٥ пары: пример открыт, в остальных карточках видно только начало фразы — ребёнок говорит сам, потом нажимает и проверяет
-function b3u2pairs(box,P){let cur=0;const open={0:{}};box.append(h('<div class="hint">Первая карточка — пример. В других скажи фразу сам, потом нажми на неё и проверь</div>'));
+function b3u2pairs(box,P){let cur=0;const open={0:{}};box.append(h('<div class="hint">Жёлтые слова меняются: бери их с карточки.<br>Первая карточка — пример. В других скажи фразу сам, потом нажми на неё и проверь</div>'));
  const md=h('<div class="model"></div>'),fr=h('<div class="b3u2-fr"></div>');box.append(md,fr);
  const cs=P.items.map((it,i)=>{const c=h(`<button class="b3u2-cd${it.o.length>1?' two':''}">${it.o.map(([o,c])=>b3obj(o,c)).join('')}<span class="ar">${it.lab}</span></button>`);c.onclick=()=>{cur=i;draw()};fr.append(c);return c});
  function draw(){stopAll();const it=P.items[cur];md.innerHTML='';cs.forEach((c,i)=>c.classList.toggle('on',i===cur));const op=open[cur]=open[cur]||{};
-  it.L.forEach(([ar,stem,aud],k)=>{const l=line(ar,{cls:k%2?'s2':'s1',who:k%2?'ب':'أ',aud});if(cur&&!op[k]){l.classList.add('b3u2-hid');$('.bub',l).prepend(h(`<span class="ar b3u2-stem">${stem}</span>`));$('.bub',l).onclick=()=>{l.classList.remove('b3u2-hid');op[k]=1;count(ar);$('.bub',l).onclick=null}}else count(ar,0);md.append(l)})}
+  it.L.forEach(([ar,stem,aud],k)=>{const l=line(ar,{cls:k%2?'s2':'s1',who:k%2?'ب':'أ',aud});if(cur&&!op[k]){l.classList.add('b3u2-hid');$('.bub',l).prepend(h(`<span class="ar b3u2-stem">${stem}</span>`));$('.bub',l).onclick=()=>{l.classList.remove('b3u2-hid');op[k]=1;count(ar);$('.bub',l).onclick=null}}else count(ar,0);b3hl(l,it.v,it.v.some(w=>ar.split(/[\s،.؟!]+/).includes(w)));md.append(l)});b3new(md)}
  draw();return [{t:'Следующая карточка ›',gold:1,fn:()=>{cur=(cur+1)%P.items.length;draw()}},{t:'👁 Открыть фразы',teach:1,fn:()=>$$('.b3u2-hid .bub',md).forEach(b=>b.onclick())}]}
 ['b3u2p1','b3u2p2','b3u2p3'].forEach((id,i)=>R[id]=b=>b3u2pairs(b,D.TALK[i]));
 
@@ -1844,7 +1848,7 @@ R.b3u2sp=(box)=>{const S=D.SP;let cur=-1,got=0;const sc=h('<span class="sc"></sp
   if(S.s[cur][1]===l){b.classList.add('ok');const s=$('.slot',b);s.textContent=an(cur+1);s.classList.add('f');ss[cur].classList.remove('on');ss[cur].classList.add('ok');cur=-1;got++;upd()}else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),800)}};$('.b3u2-ps',w).append(b)});
  return [{t:'↺ Заново',fn:()=>rerender()}]};
 // стр. ١٩: картинки + текст + ✓ / ✕
-R.b3u2text=(box)=>{box.append(h(`<div class="b3u2-two"><img src="${A('b_chtenie')}" alt="Мальчик даёт папе часы, девочка даёт маме сумку"></div>`));return R.u5text(box)};
+R.b3u2text=(box)=>{box.append(h(`<div class="b3u2-two"><img src="${A('b_chtenie')}" alt="Мальчик даёт папе часы, девочка даёт маме сумку"></div>`));const a=R.u5text(box);b3new(box);return a};
 
 // стр. ٢٠ نَشَاط: девять отличий. Нашёл — место отмечено на обеих картинках и видна фраза «на первой · на второй»
 R.b3u2diff=(box)=>{const X=D.DIFF;let got=0;const n=X.reduce((a,x)=>a+x.f.length,0),st=X.map(()=>0);const sc=h('<span class="sc"></span>');$('.exh',box).append(sc);const upd=()=>sc.textContent=got+' из '+n;upd();
@@ -1867,6 +1871,8 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.b3u3-card'))$
 function b3new(box){if(!D.NEW)return;$$('.ar,.b3u3-v',box).forEach(s=>{if(s.querySelector(':scope>.b3u3-nw')||s.closest('.b3u3-nw'))return;[...s.childNodes].forEach(t=>{if(t.nodeType!==3)return;
   const ps=t.textContent.split(/([\s،.؟!–]+)/);if(!ps.some(p=>D.NEW.some(n=>n[0]===p.replace(/^وَ(?=هِيَ$)/,''))))return;
   t.replaceWith(...ps.map(p=>{const n=D.NEW.find(n=>n[0]===p);if(!n)return document.createTextNode(p);const b=h(`<span class="b3u3-nw" role="button" tabindex="0">${p}</span>`);b.onclick=()=>b3card(n);return b}))})})}
+// новые слова, которые в самом задании нажать нельзя (слово на кнопке или только звучит): строка под заданием, данные NEWX
+['qa','u2odd','e5','e6'].forEach(id=>{const f=R[id];R[id]=box=>{const a=f(box),x=D.NEWX&&D.NEWX[id];if(x){const l=h('<div class="b3u3-nl">Новое слово: </div>'),b=h(`<span class="b3u3-nw ar" role="button" tabindex="0">${x[1]}</span>`);b.onclick=()=>b3card(x);l.append(b);box.append(l)}return a}});
 // добавка стр. ٢١: где предмет, перед или за
 R.b3u3gde=(box)=>{const Q=D.GDE,V={amam:'أَمَامَ',khalf:'خَلْفَ'},done={};let i=0,got=0;
  const sc=h('<span class="sc"></span>');$('.exh',box).append(sc);const nums=h('<div class="chips"></div>'),st=h('<div class="b3u3-sc"></div>'),q=h('<div class="b3u3-q"></div>');box.append(h('<div class="hint">Где предмет? Скажи сам, потом выбери слово</div>'),nums,st,q);
@@ -1882,8 +1888,8 @@ R.b3u3kto=(box)=>{const P=[['أَنَا','','أ'],['أَنْتَ','m','ت'],['أ
  const tb=D.KTO.map((v,j)=>{const b=h(`<button class="chip"><span class="ar" style="font-size:21px">${'ي'+v[1]+v[2]}</span></button>`);b.onclick=()=>draw(j);tabs.append(b);return b});
  function draw(j){cur=j;const v=D.KTO[j];tb.forEach((b,i)=>b.classList.toggle('on',i===j));g.innerHTML='';
   P.forEach(([w,c,l],i)=>{const z=i?Z:'',f=h(`<button class="b3u3-f" style="--c:${c?`var(--${c})`:'var(--ink)'}"><span class="ar who3">${w}</span><span class="ar w3"><span class="b3u3-k">${l+v[1]+z}</span>${z+(i===2?v[3]+Z+`<span class="b3u3-k">${Z}ينَ</span>`:v[2])}</span><small>${v[4][i]}${i===1?'<br>мальчику':i===2?'<br>девочке':''}</small></button>`);f.onclick=()=>f.classList.toggle('open');g.append(f)})}
- draw(0);box.append(b3say('Смотрим на первую букву. أَ — это я: أَبْحَثُ, я ищу. تَ — это ты: تَبْحَثُ, ты ищешь. يَ — это он: يَبْحَثُ, он ищет. Она — тоже تَ. А девочке говорим с ينَ в конце: تَبْحَثِينَ.'));
- return [{t:'Следующий глагол ›',gold:1,fn:()=>draw((cur+1)%D.KTO.length)},{t:'🙈 Закрыть слова',fn:()=>draw(cur)}]};
+ draw(0);if(D.KTO.length<2)tabs.remove();box.append(b3say(D.KTOsay||'Смотрим на первую букву. أَ — это я: أَبْحَثُ, я ищу. تَ — это ты: تَبْحَثُ, ты ищешь. يَ — это он: يَبْحَثُ, он ищет. Она — тоже تَ. А девочке говорим с ينَ в конце: تَبْحَثِينَ.'));
+ return [...(D.KTO.length<2?[]:[{t:'Следующий глагол ›',gold:1,fn:()=>draw((cur+1)%D.KTO.length)}]),{t:'🙈 Закрыть слова',fn:()=>draw(cur)}]};
 // пары стр. ٢٤–٢٥: картинка на карточке, первая карточка — пример
 // слова, которые меняются от карточки к карточке (it.v), и пустые места под них — жёлтые
 const b3hl=(box,v,gap)=>$$('.bub>.ar:not(.nm)',box).forEach(s=>{const gp=s.classList.contains('b3u2-stem');s.innerHTML=s.textContent.split(/([\s،.؟!]+)/).map(p=>gp?p.replace('…',gap?'<span class="b3u3-v gap">…</span>':'…'):v.includes(p)?`<span class="b3u3-v">${p}</span>`:p).join('')});
@@ -1904,9 +1910,9 @@ R.b3u3text=(box)=>{box.append(h(`<div class="b3u2-two" style="max-width:300px"><
 R.b3u3ayat=(box)=>{const a=R.u1ayat(box);$$('b[class^=u1-hc]',box).forEach(b=>b.className='u1-hc0');return a};
 // добавка стр. ٢٩: о ком говорит окончание («хвостик»)
 R.b3u3tail=(box)=>{let got=0;const sc=h('<span class="sc"></span>');$('.exh',box).append(sc);const upd=()=>sc.textContent=got+' из '+D.TAIL.length;upd();const w=h('<div class="b3u3-tl"></div>');box.append(h('<div class="hint">О ком или о чём говорит цветной хвостик? Нажми на это слово</div>'),w);
- D.TAIL.forEach(x=>{const r=h('<div class="b3u3-tr"><div class="b3u3-tw"></div></div>'),bs=[];let tl;x.w.forEach((s,i)=>{const p=s.split('|');   const b=h(p.length>1?`<button class="b3u3-t">${p[0]}${p[1]}\u200d<span class="b3u3-k">\u200d${p[2]}</span>${p[3]||''}</button>`:`<button class="b3u3-t">${s}</button>`);if(p.length>1)tl=b;
+ D.TAIL.forEach(x=>{const r=h('<div class="b3u3-tr"><div class="b3u3-tw"></div></div>'),bs=[];let tl;x.w.forEach((s,i)=>{const p=s.split('|');   const b=h(p.length>1?`<button class="b3u3-t">${p[0]}${p[1]}${/[دذرزو][ً-ْ]*$/.test(p[1])?'':'\u200d'}<span class="b3u3-k">${/[دذرزو][ً-ْ]*$/.test(p[1])?'':'\u200d'}${p[2]}</span>${p[3]||''}</button>`:`<button class="b3u3-t">${s}</button>`);if(p.length>1)tl=b;
    b.onclick=()=>{if(r.dataset.d||b===tl)return;if(i===x.a){r.dataset.d=1;b.classList.add('ok');tl.classList.add('own');got++;upd();r.append(h(`<div class="b3u2-why">${x.ex}</div>`))}else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),700)}};bs.push(b);$('.b3u3-tw',r).append(b)});w.append(r)});
- box.append(b3say('Чтобы не повторять слово, ставим в конец хвостик. هُ — его, هَا — её. بَابُهُ — его дверь: дверь дома. حَقِيبَتُهَا — её сумка: сумка Хаули.'));return [{t:'↺ Заново',fn:()=>rerender()}]};
+ box.append(b3say(D.TAILsay||'Чтобы не повторять слово, ставим в конец хвостик. هُ — его, هَا — её. بَابُهُ — его дверь: дверь дома. حَقِيبَتُهَا — её сумка: сумка Хаули.'));return [{t:'↺ Заново',fn:()=>rerender()}]};
 // стр. ٣٠: линия от ребёнка к предмету и признаку; потом يَبْحَثُ или تَبْحَثُ
 R.b3u3linii=(box)=>{const X=D.LIN,ph=isPhone(),VW=ph?900:1600,rr=ph?68:84,pw=ph?69:95,xs=ph?[825,675,525,375,225,75]:[1470,1200,930,665,400,130],col={};let act=null,step=0,got=0;const done={},sc=h('<span class="sc"></span>');$('.exh',box).append(sc);const upd=()=>sc.textContent=got+' из '+X.who.length;upd();
  X.who.forEach((p,i)=>col['p_'+p[0]]=xs[i]);Object.keys(X.obj).forEach((k,i)=>col['o_'+k]=xs[i]);Object.keys(X.adj).forEach((k,i)=>col['a_'+k]=xs[i]);
