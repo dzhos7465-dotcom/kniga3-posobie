@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Домашка · урок 3 · часть 1</title>
+<meta property="og:title" content="Домашка · урок 3 · часть 1">
+<meta property="og:description" content="Диалог и новые слова · стр. 21–23">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dzhos7465-dotcom.github.io/kniga3-posobie/kniga/dz/l3-1.html">
+<meta property="og:image" content="https://dzhos7465-dotcom.github.io/kniga3-posobie/kniga/dz/l3-1.jpg?v=42954731">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ee7a12">
+<style>
+@font-face{font-family:'Lalezar';src:url(../fonts/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'Lalezar';src:url(../fonts/lalezar-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF}
+@font-face{font-family:'Naskh';font-weight:700;src:url(../fonts/noto-naskh-arabic-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-weight:800;src:url(../fonts/nunito-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:'Nunito';font-weight:900;src:url(../fonts/nunito-cyrillic-900-normal.woff2) format('woff2');unicode-range:U+0400-04FF}
+@font-face{font-family:'Nunito';font-weight:800;src:url(../fonts/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-03FF,U+2000-206F}
+@font-face{font-family:'Nunito';font-weight:900;src:url(../fonts/nunito-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-03FF,U+2000-206F}
+:root{--g1:#ffc463;--g2:#f8992c;--g3:#ee7a12;--g4:#b9530a;--bg:#fbf4ea;--ink:#2b1d12;--mute:#8a7b6c;--gold:#ffbf1f;--gold2:#e79b00;
+ --ok:#1fa85a;--bad:#e2574c;--r1:12px;--r2:18px;--r3:28px;
+ --sh:0 1px 1px rgba(30,50,20,.06),0 4px 10px rgba(30,50,20,.07),0 14px 30px rgba(30,50,20,.09)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font:800 17px/1.35 Nunito,system-ui,sans-serif}
+body{min-height:100vh;min-height:100dvh;display:flex;justify-content:center}
+.app{width:100%;max-width:520px;min-height:100vh;min-height:100dvh;position:relative;display:flex;flex-direction:column}
+.ar{font-family:Naskh,serif;font-weight:700;direction:rtl}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+/* шапка */
+.hd{position:relative;padding:calc(18px + env(safe-area-inset-top)) 20px 64px;color:#fff;
+ background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 30%,var(--g3) 70%,var(--g4) 100%);border-radius:0 0 34px 34px;overflow:hidden}
+.hd::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2px);background-size:26px 26px;pointer-events:none}
+.top{position:relative;display:flex;flex-direction:row-reverse;align-items:center;gap:12px}
+.badge{width:54px;height:54px;flex:none;border-radius:16px;display:grid;place-items:center;font:34px/1 Lalezar;color:#3b2a00;
+ background:linear-gradient(180deg,#ffd34d,var(--gold));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 var(--gold2),0 8px 16px rgba(0,0,0,.18)}
+.lt{font-size:30px;line-height:1.3;text-shadow:0 2px 0 rgba(0,0,0,.15);text-align:right;flex:1}
+.cnt{padding:6px 12px;border-radius:12px;background:rgba(0,0,0,.16);font-size:15px;white-space:nowrap}
+.h1{position:relative;margin-top:16px;text-align:right;font:900 26px/1.2 Nunito}
+.h2{position:relative;text-align:right;color:#fff1d6;font-size:15px;margin-top:4px}
+.pics{position:relative;display:flex;flex-direction:row-reverse;gap:8px;margin-top:14px;overflow:hidden}
+.pics img{width:calc((100% - 40px)/6);max-width:64px;aspect-ratio:1;height:auto;object-fit:cover;border-radius:14px;background:#fff;border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.18);flex:none}
+.dots{position:relative;display:flex;gap:4px;margin-top:14px;direction:rtl}
+.dots i{flex:1;height:7px;border-radius:4px;background:rgba(255,255,255,.28);transition:background .3s}
+.dots i.ok{background:#c9f7a8}.dots i.bad{background:#ffb4a8}.dots i.now{background:var(--gold)}
+/* карточка */
+.card{position:relative;margin:-44px 14px 18px;padding:20px 16px;border-radius:var(--r3);background:#fff;box-shadow:var(--sh);flex:1}
+.q{text-align:center;color:var(--mute);font-size:17px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{padding:14px 6px;border-radius:var(--r2);background:#fdf3e6;text-align:center}
+.stat b{display:block;font:900 30px/1.1 Nunito;color:var(--g4)}.stat span{color:var(--mute);font-size:14px}
+.name{width:100%;padding:16px;border-radius:var(--r2);border:3px solid #f3dcc0;text-align:center;font:900 20px Nunito;color:var(--g4);outline:none;background:#fff}
+.name:focus{border-color:var(--g2)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:17px;border-radius:var(--r2);font:900 21px Nunito;margin-top:14px;transition:transform .1s}
+.btn:active{transform:translateY(2px)}
+.gold{color:#3b2a00;background:linear-gradient(180deg,#ffd34d,var(--gold));box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 var(--gold2),0 10px 18px rgba(200,140,0,.25)}
+.grn{color:#fff;background:linear-gradient(180deg,#4cc46a,var(--ok));box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 5px 0 #137a40,0 10px 18px rgba(20,120,60,.25)}
+.dark{color:#fff;background:linear-gradient(180deg,var(--g3),var(--g4));box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 5px 0 #7a3a08}
+.link{display:block;margin:16px auto 0;color:var(--g4);font-size:17px}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin-top:12px}
+/* кнопка звука */
+.pl{display:grid;place-items:center;margin:4px auto 16px;width:118px;height:118px;border-radius:50%;
+ background:linear-gradient(180deg,var(--g2),var(--g4));box-shadow:0 0 0 12px #fde6cc,0 8px 18px rgba(150,70,10,.3);transition:box-shadow .3s}
+.pl svg{width:46px;height:46px;fill:#fff;margin-left:6px}
+.pl.on{box-shadow:0 0 0 12px #ffe9a8,0 0 30px 8px rgba(255,191,31,.55)}
+.pl.sm{width:64px;height:64px;margin:0;box-shadow:0 0 0 7px #fde6cc,0 5px 12px rgba(150,70,10,.3);flex:none}
+.pl.sm svg{width:26px;height:26px;margin-left:4px}.pl.sm.on{box-shadow:0 0 0 7px #ffe9a8,0 0 20px 6px rgba(255,191,31,.55)}
+/* варианты */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.o{position:relative;min-height:66px;padding:12px 10px;border-radius:var(--r2);background:linear-gradient(180deg,#fff,#fdf8f2);
+ box-shadow:var(--sh),inset 0 0 0 2px #f0e0cc;text-align:center;font-size:19px;transition:transform .15s,box-shadow .25s,background .25s}
+.o.ar{font-size:30px;line-height:1.5}
+.o img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.o.pic{padding:6px}
+.o.one{grid-column:1/-1}
+.o.ok{background:linear-gradient(180deg,#eafff0,#c9f5d6);box-shadow:0 0 0 3px var(--ok),0 0 22px rgba(31,168,90,.35)}
+.o.bad{background:linear-gradient(180deg,#fff1ee,#ffd9d2);box-shadow:0 0 0 3px var(--bad);animation:shk .4s}
+.o.ok::after,.o.bad::after{position:absolute;top:-10px;left:-10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:900 17px/1 Nunito;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.o.ok::after{content:'✓';background:var(--ok)}.o.bad::after{content:'✕';background:var(--bad)}
+.o.dim{opacity:.45}
+@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.big{display:block;margin:0 auto 14px;text-align:center;font-size:44px;line-height:1.5}
+.bigpic{display:block;width:62%;max-width:240px;aspect-ratio:1;object-fit:cover;margin:0 auto 16px;border-radius:22px;box-shadow:var(--sh)}
+.tfrow{display:flex;align-items:center;gap:16px;justify-content:center;margin-bottom:16px}
+.tfrow .bigpic{margin:0;width:56%}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yn .o{font-size:34px;min-height:74px}
+/* соедини */
+.mt{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:12px 48px}
+.mt svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.mt .o{min-height:84px;display:flex;align-items:center;justify-content:center}
+.mt .o.pic img{width:84px;height:84px}
+.mt .o.sel{box-shadow:0 0 0 3px var(--gold),0 0 18px rgba(255,191,31,.5)}
+.mt .o.done{opacity:.95}
+/* собери фразу */
+.line{min-height:76px;padding:12px;border-radius:var(--r2);background:#fdf3e6;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start;direction:rtl;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;direction:rtl}
+.chip{padding:8px 16px;border-radius:14px;background:linear-gradient(180deg,#fff,#fdf8f2);box-shadow:var(--sh),inset 0 0 0 2px #f0e0cc;font-size:28px;line-height:1.5}
+.chip.in{background:#fff;box-shadow:inset 0 0 0 2px #f3cfa4}
+.chip.bad{box-shadow:0 0 0 3px var(--bad);animation:shk .4s}
+.chip.used{visibility:hidden}
+.sent{padding:14px;border-radius:var(--r2);background:#fdf3e6;text-align:center;font-size:30px;line-height:1.8;margin-bottom:16px}
+.sent u{display:inline-block;min-width:80px;height:1.2em;vertical-align:-.1em;border-bottom:3px dashed var(--g2);text-decoration:none;color:var(--g4)}
+.sent.done u{border-bottom-color:transparent}
+.fb{margin-top:16px;padding:12px 14px;border-radius:var(--r2);text-align:center;font-size:17px;display:none}
+.fb.show{display:block}.fb.ok{background:#e9f9ee;color:#137a40}.fb.bad{background:#fff3e8;color:#9a4a00}
+.fb .ar{display:block;font-size:28px;margin-top:4px;color:var(--ink)}
+.next{display:none}.next.show{display:flex}
+/* итог */
+.res{text-align:center}
+.res .cf{font-size:56px;line-height:1}
+.res .mz{font:44px/1.4 Lalezar;color:#fff;text-shadow:0 3px 0 rgba(90,35,0,.3)}
+.res .sc{font:900 58px/1 Nunito;color:#fff;margin-top:6px;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+.stars{font-size:44px;letter-spacing:6px;margin-top:6px}.stars .off{opacity:.3;filter:grayscale(1)}
+.who{text-align:center;color:var(--mute);font-size:15px;margin-bottom:12px}
+.rep{padding:14px;border-radius:var(--r2);background:#fdf3e6;text-align:center}
+.rep p{color:var(--mute);font-size:15px;margin-bottom:8px}
+.rw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;direction:rtl}
+.rw span{padding:4px 14px;border-radius:12px;background:#fff;box-shadow:var(--sh);font-size:26px;line-height:1.5}
+.second{display:inline-block;margin:0 auto 10px;padding:5px 12px;border-radius:10px;background:#fff3d6;color:#8a5a00;font-size:14px}
+@media (max-width:380px){.lt{font-size:26px}.o.ar{font-size:26px}.chip{font-size:24px}.mt{gap:10px 30px}.mt .o.pic img{width:70px;height:70px}}
+.wtr{display:flex;direction:rtl;gap:4px;margin-bottom:16px}
+.wv{position:relative;flex:1;min-width:0;height:74px;border-radius:10px 10px 6px 6px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 3px 0 rgba(0,0,0,.18)}
+.wv .ar{font-size:14px;line-height:1.3;white-space:nowrap}.wv i{font:normal 18px/1 Lalezar,Naskh}
+.wv.q{background:#fff!important;box-shadow:inset 0 0 0 3px var(--gold)}.wv.q *{visibility:hidden}.wv.q::before{content:'?';position:absolute;inset:0;display:grid;place-items:center;font:900 30px Nunito;color:var(--gold2)}
+.wv.ok{box-shadow:0 0 0 3px var(--ok),0 0 18px rgba(31,168,90,.5)}.wv.bad{box-shadow:0 0 0 3px var(--bad);animation:shk .4s}
+.wv .wm{position:absolute;top:-16px;right:-12px;font-size:22px;filter:drop-shadow(0 0 6px rgba(255,191,31,.9))}
+.wbig{display:grid;place-items:center;width:120px;height:120px;margin:0 auto 18px;border-radius:26px;font:84px/1 Lalezar,Naskh;color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.18)}
+@media (max-width:380px){.wv .ar{font-size:12px}}
+.bkh{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 10px;direction:rtl}
+.bkh .ar{font-size:19px;line-height:1.5;color:var(--g4);padding:3px 12px;border-radius:12px;background:#fdeedc;box-shadow:inset 0 0 0 1.5px #f3cfa4}
+.bkh .pg{font:900 13px/1 Nunito;color:#fff;background:var(--g3,#ee7a12);padding:5px 9px;border-radius:9px;direction:ltr}
+.htx{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:var(--r2);background:#fffdf3;box-shadow:inset 0 0 0 2px #f1e6b8;margin-bottom:14px}
+.htx img{flex:0 0 30%;max-width:130px;border-radius:14px;object-fit:cover}
+.htx .ar{flex:1;font-size:22px;line-height:1.9;text-align:right}
+.htx span{border-radius:8px;padding:0 3px;transition:background .3s}.htx span.hl{background:#ffe58a;box-shadow:0 0 0 2px #ffd54a}
+.sent .s2{display:none}.sent.done .s1{display:none}.sent.done .s2{display:inline}
+.bqimg{display:block;width:42%;max-width:170px;aspect-ratio:1;object-fit:cover;margin:0 auto 12px;border-radius:20px;box-shadow:var(--sh)}
+.fb .ex{margin-top:8px;font:800 16px/1.5 Nunito;color:var(--ink)}
+.yn .o.tx{font:900 19px/1.3 Nunito}
+.fb .ex{direction:ltr;text-align:center}
+.a{font-family:Naskh,serif;font-weight:700;font-size:1.3em;color:var(--g4);unicode-bidi:isolate;direction:rtl}
+@media (max-width:600px){.htx .ar{font-size:20px}.htx img{flex-basis:26%}}
+.shot{margin-top:14px;padding:14px;border-radius:var(--r2);background:#fff7d6;box-shadow:inset 0 0 0 2px #ffe08a;text-align:center;font:900 17px/1.4 Nunito;color:#7a5200}
+</style></head><body><div class="app" id="app"></div>
+<script>
+const D={"n":"٣","num":3,"t":"بَيْتِي","ru":"بَيْتِي","words":[{"k":"yafal","w":"يَفْعَلُ","ru":"он делает"},{"k":"an","w":"عَنْ","ru":"о, про"},{"k":"yabhath","w":"يَبْحَثُ","ru":"он ищет"},{"k":"kabir","w":"كَبِيرٌ","ru":"большой"},{"k":"saghir","w":"صَغِيرٌ","ru":"маленький"},{"k":"waqt","w":"وَقْتٌ","ru":"время"},{"k":"yukhbir","w":"يُخْبِرُ","ru":"он сообщает, говорит"},{"k":"huwa","w":"هُوَ","ru":"он"},{"k":"madha","w":"مَاذَا","ru":"что?"},{"k":"tariq","w":"طَرِيقٌ","ru":"дорога"},{"k":"laysa","w":"لَيْسَ","ru":"не (он не …)"},{"k":"amam","w":"أَمَامَ","ru":"перед"},{"k":"khalf","w":"خَلْفَ","ru":"за, позади"}],"dialog":[["مُحَمَّد","مَاذَا تَفْعَلُ فِي الطَّرِيقِ؟"],["فَضْل","أَبْحَثُ عَنْ بَيْتِي، بَيْتِي كَبِيرٌ، وَبَابُهُ صَغِيرٌ."],["مُحَمَّد","مَاذَا تُرِيدُ؟"],["فَضْل","أُرِيدُ وَقْتًا طَوِيلًا."],["مُحَمَّد","هَلْ أُخْبِرُكَ؟"],["فَضْل","نَعَمْ."],["مُحَمَّد","هُوَ خَلْفَكَ، لَيْسَ أَمَامَكَ."]],"wk":null},P={"t":"Диалог и новые слова · стр. 21–23","seq":[{"n":1,"q":[{"t":"bq","k":"yafal","ex":"<span class=\"a\" dir=\"rtl\">يَفْعَلُ</span> = он делает","lead":"Послушай и выбери картинку","au":"a_yafal","o":["w_yafal","w_madha","w_waqt","w_an"],"ot":"pic","c":0},{"t":"bq","k":"yafal","ex":"<span class=\"a\" dir=\"rtl\">يَفْعَلُ</span> = он делает","lead":"Прочитай и выбери картинку","s":"يَفْعَلُ","o":["w_yafal","w_an","w_amam","w_waqt"],"ot":"pic","c":0},{"t":"bq","k":"yafal","ex":"<span class=\"a\" dir=\"rtl\">يَفْعَلُ</span> = он делает","lead":"Что на картинке? Выбери слово","img":"w_yafal","o":["يَفْعَلُ","خَلْفَ","عَنْ","يَبْحَثُ"],"ot":"ar","c":0},{"t":"bq","k":"yafal","ex":"<span class=\"a\" dir=\"rtl\">يَفْعَلُ</span> = он делает","lead":"Послушай. Это правда?","img":"w_yafal","au":"a_yafal","o":["✓","✗"],"ot":"yn","c":0,"fix":1},{"t":"bq","k":"yafal","ex":"Звучало <span class=\"a\" dir=\"rtl\">يُخْبِرُ</span> = он сообщает, говорит. На картинке <span class=\"a\" dir=\"rtl\">يَفْعَلُ</span> = он делает.","lead":"Послушай. Это правда?","img":"w_yafal","au":"a_yukhbir","o":["✓","✗"],"ot":"yn","c":1,"fix":1}]},{"n":1,"q":[{"t":"bq","k":"yabhath","ex":"<span class=\"a\" dir=\"rtl\">يَبْحَثُ</span> = он ищет","lead":"Послушай и выбери картинку","au":"a_yabhath","o":["w_yabhath","w_madha","w_yukhbir","w_khalf"],"ot":"pic","c":0},{"t":"bq","k":"yabhath","ex":"<span class=\"a\" dir=\"rtl\">يَبْحَثُ</span> = он ищет","lead":"Прочитай и выбери картинку","s":"يَبْحَثُ","o":["w_yabhath","w_yafal","w_an","w_laysa"],"ot":"pic","c":0},{"t":"bq","k":"yabhath","ex":"<span class=\"a\" dir=\"rtl\">يَبْحَثُ</span> = он ищет","lead":"Что на картинке? Выбери слово","img":"w_yabhath","o":["يَبْحَثُ","يَفْعَلُ","يُخْبِرُ","لَيْسَ"],"ot":"ar","c":0},{"t":"bq","k":"yabhath","ex":"<span class=\"a\" dir=\"rtl\">يَبْحَثُ</span> = он ищет","lead":"Послушай. Это правда?","img":"w_yabhath","au":"a_yabhath","o":["✓","✗"],"ot":"yn","c":0,"fix":1},{"t":"bq","k":"yabhath","ex":"Звучало <span class=\"a\" dir=\"rtl\">يَفْعَلُ</span> = он делает. На картинке <span class=\"a\" dir=\"rtl\">يَبْحَثُ</span> = он ищет.","lead":"Послушай. Это правда?","img":"w_yabhath","au":"a_yafal","o":["✓","✗"],"ot":"yn","c":1,"fix":1}]},{"n":1,"q":[{"t":"bq","k":"yukhbir","ex":"<span class=\"a\" dir=\"rtl\">يُخْبِرُ</span> = он сообщает, говорит","lead":"Послушай и выбери картинку","au":"a_yukhbir","o":["w_yukhbir","w_yabhath","w_an","w_madha"],"ot":"pic","c":0},{"t":"bq","k":"yukhbir","ex":"<span class=\"a\" dir=\"rtl\">يُخْبِرُ</span> = он сообщает, говорит","lead":"Прочитай и выбери картинку","s":"يُخْبِرُ","o":["w_yukhbir","w_madha","w_tariq","w_saghir"],"ot":"pic","c":0},{"t":"bq","k":"yukhbir","ex":"<span class=\"a\" dir=\"rtl\">يُخْبِرُ</span> = он сообщает, говорит","lead":"Что на картинке? Выбери слово","img":"w_yukhbir","o":["يُخْبِرُ","يَفْعَلُ","عَنْ","يَبْحَثُ"],"ot":"ar","c":0},{"t":"bq","k":"yukhbir","ex":"<span class=\"a\" dir=\"rtl\">يُخْبِرُ</span> = он сообщает, говорит","lead":"Послушай. Это правда?","img":"w_yukhbir","au":"a_yukhbir","o":["✓","✗"],"ot":"yn","c":0,"fix":1},{"t":"bq","k":"yukhbir","ex":"Звучало <span class=\"a\" dir=\"rtl\">يَفْعَلُ</span> = он делает. На картинке <span class=\"a\" dir=\"rtl\">يُخْبِرُ</span> = он сообщает, говорит.","lead":"Послушай. Это правда?","img":"w_yukhbir","au":"a_yafal","o":["✓","✗"],"ot":"yn","c":1,"fix":1}]},{"n":1,"q":[{"t":"bq","k":"madha","ex":"<span class=\"a\" dir=\"rtl\">مَاذَا</span> = что?","lead":"Послушай и выбери картинку","au":"a_madha","o":["w_madha","w_huwa","w_saghir","w_khalf"],"ot":"pic","c":0},{"t":"bq","k":"madha","ex":"<span class=\"a\" dir=\"rtl\">مَاذَا</span> = что?","lead":"Прочитай и выбери картинку","s":"مَاذَا","o":["w_madha","w_waqt","w_an","w_yafal"],"ot":"pic","c":0},{"t":"bq","k":"madha","ex":"<span class=\"a\" dir=\"rtl\">مَاذَا</span> = что?","lead":"Что на картинке? Выбери слово","img":"w_madha","o":["مَاذَا","يُخْبِرُ","خَلْفَ","وَقْتٌ"],"ot":"ar","c":0},{"t":"bq","k":"madha","ex":"<span class=\"a\" dir=\"rtl\">مَاذَا</span> = что?","lead":"Послушай. Это правда?","img":"w_madha","au":"a_madha","o":["✓","✗"],"ot":"yn","c":0,"fix":1},{"t":"bq","k":"madha","ex":"Звучало <span class=\"a\" dir=\"rtl\">يَفْعَلُ</span> = он делает. На картинке <span class=\"a\" dir=\"rtl\">مَاذَا</span> = что?.","lead":"Послушай. Это правда?","img":"w_madha","au":"a_yafal","o":["✓","✗"],"ot":"yn","c":1,"fix":1}]},{"n":1,"q":[{"t":"bq","k":"khalf","ex":"<span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за, позади","lead":"Послушай и выбери картинку","au":"a_khalf","o":["w_khalf","w_waqt","w_laysa","w_yukhbir"],"ot":"pic","c":0},{"t":"bq","k":"khalf","ex":"<span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за, позади","lead":"Прочитай и выбери картинку","s":"خَلْفَ","o":["w_khalf","w_waqt","w_yabhath","w_madha"],"ot":"pic","c":0},{"t":"bq","k":"khalf","ex":"<span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за, позади","lead":"Что на картинке? Выбери слово","img":"w_khalf","o":["خَلْفَ","وَقْتٌ","كَبِيرٌ","أَمَامَ"],"ot":"ar","c":0},{"t":"bq","k":"khalf","ex":"<span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за, позади","lead":"Послушай. Это правда?","img":"w_khalf","au":"a_khalf","o":["✓","✗"],"ot":"yn","c":0,"fix":1},{"t":"bq","k":"khalf","ex":"Звучало <span class=\"a\" dir=\"rtl\">يَفْعَلُ</span> = он делает. На картинке <span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за, позади.","lead":"Послушай. Это правда?","img":"w_khalf","au":"a_yafal","o":["✓","✗"],"ot":"yn","c":1,"fix":1}]},{"q":[{"t":"match","ks":["kabir","tariq","huwa","laysa"]},{"t":"match","ks":["saghir","amam","waqt","an"]}]},{"mix":1,"q":[{"t":"lru"},{"t":"rul"}]},{"q":[{"t":"build","i":0,"ex":"Перевод: Что ты делаешь на дороге?"},{"t":"build","i":6,"ex":"Перевод: Он позади тебя, а не перед тобой."}]},{"q":[{"t":"gap","i":1,"ex":"Перевод: Ищу свой дом. Мой дом большой, а дверь у него маленькая."}]},{"n":2,"q":[{"t":"ld","i":2,"ex":"Перевод: Что ты хочешь?"},{"t":"ld","i":3,"ex":"Перевод: Мне нужно много времени."},{"t":"ld","i":4,"ex":"Перевод: Сказать тебе?"}]},{"n":3,"mix":1,"q":[{"t":"bq","h":"أَمَامَ أَمْ خَلْفَ؟","pg":"21","img":"g_1","big":1,"lead":"Посмотри. Перед или за?","s":"أَيْنَ الْقَلَمُ؟ هُوَ ___ الْحَقِيبَةِ.","o":["أَمَامَ","خَلْفَ"],"ot":"ar","c":0,"fix":1,"ex":"Карандаш перед сумкой. <span class=\"a\" dir=\"rtl\">أَمَامَ</span> = перед, <span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за.","rep":"هُوَ أَمَامَ الْحَقِيبَةِ."},{"t":"bq","h":"أَمَامَ أَمْ خَلْفَ؟","pg":"21","img":"e6p_car","big":1,"lead":"Посмотри. Перед или за?","s":"أَيْنَ الْوَلَدُ؟ هُوَ ___ السَّيَّارَةِ.","o":["أَمَامَ","خَلْفَ"],"ot":"ar","c":1,"fix":1,"ex":"Мальчик за машиной. <span class=\"a\" dir=\"rtl\">أَمَامَ</span> = перед, <span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за.","rep":"هُوَ خَلْفَ السَّيَّارَةِ."},{"t":"bq","h":"أَمَامَ أَمْ خَلْفَ؟","pg":"21","img":"g_3","big":1,"lead":"Посмотри. Перед или за?","s":"أَيْنَ الْقَلَمُ؟ هُوَ ___ الْحَقِيبَةِ.","o":["أَمَامَ","خَلْفَ"],"ot":"ar","c":1,"fix":1,"ex":"Карандаш за сумкой. <span class=\"a\" dir=\"rtl\">أَمَامَ</span> = перед, <span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за.","rep":"هُوَ خَلْفَ الْحَقِيبَةِ."},{"t":"bq","h":"أَمَامَ أَمْ خَلْفَ؟","pg":"21","img":"g_4","big":1,"lead":"Посмотри. Перед или за?","s":"أَيْنَ الْحِذَاءُ؟ هُوَ ___ الْبَابِ.","o":["أَمَامَ","خَلْفَ"],"ot":"ar","c":0,"fix":1,"ex":"Ботинки перед дверью. <span class=\"a\" dir=\"rtl\">أَمَامَ</span> = перед, <span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за.","rep":"هُوَ أَمَامَ الْبَابِ."},{"t":"bq","h":"أَمَامَ أَمْ خَلْفَ؟","pg":"21","img":"g_5","big":1,"lead":"Посмотри. Перед или за?","s":"أَيْنَ الْوَلَدُ؟ هُوَ ___ الْبَيْتِ.","o":["أَمَامَ","خَلْفَ"],"ot":"ar","c":1,"fix":1,"ex":"Мальчик за домом. <span class=\"a\" dir=\"rtl\">أَمَامَ</span> = перед, <span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за.","rep":"هُوَ خَلْفَ الْبَيْتِ."},{"t":"bq","h":"أَمَامَ أَمْ خَلْفَ؟","pg":"21","img":"g_6","big":1,"lead":"Посмотри. Перед или за?","s":"أَيْنَ الْوَلَدُ؟ هُوَ ___ الْبَيْتِ.","o":["أَمَامَ","خَلْفَ"],"ot":"ar","c":0,"fix":1,"ex":"Мальчик перед домом. <span class=\"a\" dir=\"rtl\">أَمَامَ</span> = перед, <span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за.","rep":"هُوَ أَمَامَ الْبَيْتِ."}]},{"n":2,"mix":1,"q":[{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_yukhbir","s":"يُخْبِرُ","o":["w_yabhath","w_yukhbir"],"ot":"pic","c":1,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">يُخْبِرُ</span> = он сообщает, говорит","rep":"يُخْبِرُ"},{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_huwa","s":"هُوَ","o":["w_tariq","w_huwa"],"ot":"pic","c":1,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">هُوَ</span> = он","rep":"هُوَ"},{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_madha","s":"مَاذَا","o":["w_khalf","w_madha"],"ot":"pic","c":1,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">مَاذَا</span> = что?","rep":"مَاذَا"},{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_yafal","s":"يَفْعَلُ","o":["w_yafal","w_kabir"],"ot":"pic","c":0,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">يَفْعَلُ</span> = он делает","rep":"يَفْعَلُ"},{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_waqt","s":"وَقْتٌ","o":["w_waqt","w_khalf"],"ot":"pic","c":0,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">وَقْتٌ</span> = время","rep":"وَقْتٌ"},{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_amam","s":"أَمَامَ","o":["w_waqt","w_amam"],"ot":"pic","c":1,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">أَمَامَ</span> = перед","rep":"أَمَامَ"},{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_laysa","s":"لَيْسَ","o":["w_saghir","w_laysa"],"ot":"pic","c":1,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">لَيْسَ</span> = не (он не …)","rep":"لَيْسَ"},{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_kabir","s":"كَبِيرٌ","o":["w_yukhbir","w_kabir"],"ot":"pic","c":1,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">كَبِيرٌ</span> = большой","rep":"كَبِيرٌ"},{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_saghir","s":"صَغِيرٌ","o":["w_saghir","w_yafal"],"ot":"pic","c":0,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">صَغِيرٌ</span> = маленький","rep":"صَغِيرٌ"},{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_yabhath","s":"يَبْحَثُ","o":["w_yabhath","w_waqt"],"ot":"pic","c":0,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">يَبْحَثُ</span> = он ищет","rep":"يَبْحَثُ"},{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_tariq","s":"طَرِيقٌ","o":["w_tariq","w_huwa"],"ot":"pic","c":0,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">طَرِيقٌ</span> = дорога","rep":"طَرِيقٌ"},{"t":"bq","n":"١","h":"صِلْ","pg":"22","lead":"Послушай слово и выбери картинку","au":"a_khalf","s":"خَلْفَ","o":["w_saghir","w_khalf"],"ot":"pic","c":1,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за, позади","rep":"خَلْفَ"}]},{"n":1,"q":[{"t":"bq","n":"٣","h":"اِسْتَمِعْ، وَضَعْ (✓)","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x3_0","o":["w_khalf","w_madha"],"ot":"pic","c":0,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за, позади","rep":"خَلْفَ"},{"t":"bq","n":"٣","h":"اِسْتَمِعْ، وَضَعْ (✓)","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x3_1","o":["w_yabhath","w_laysa"],"ot":"pic","c":1,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">لَيْسَ</span> = не (он не …)","rep":"لَيْسَ"},{"t":"bq","n":"٣","h":"اِسْتَمِعْ، وَضَعْ (✓)","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x3_2","o":["w_khalf","w_waqt"],"ot":"pic","c":1,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">وَقْتٌ</span> = время","rep":"وَقْتٌ"},{"t":"bq","n":"٣","h":"اِسْتَمِعْ، وَضَعْ (✓)","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x3_3","o":["w_tariq","w_huwa"],"ot":"pic","c":0,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">طَرِيقٌ</span> = дорога","rep":"طَرِيقٌ"},{"t":"bq","n":"٣","h":"اِسْتَمِعْ، وَضَعْ (✓)","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x3_4","o":["w_khalf","w_saghir"],"ot":"pic","c":1,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">صَغِيرٌ</span> = маленький","rep":"صَغِيرٌ"},{"t":"bq","n":"٣","h":"اِسْتَمِعْ، وَضَعْ (✓)","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x3_5","o":["w_kabir","w_huwa"],"ot":"pic","c":0,"fix":1,"ex":"<span class=\"a\" dir=\"rtl\">كَبِيرٌ</span> = большой","rep":"كَبِيرٌ"}]},{"n":1,"q":[{"t":"bq","n":"٤","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x4_0","o":["w_laysa","w_kabir","w_yabhath","w_madha"],"ot":"pic","c":0,"ex":"<span class=\"a\" dir=\"rtl\">لَيْسَ</span> = не (он не …)","rep":"لَيْسَ"},{"t":"bq","n":"٤","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x4_1","o":["w_tariq","w_saghir","w_amam","w_yabhath"],"ot":"pic","c":0,"ex":"<span class=\"a\" dir=\"rtl\">طَرِيقٌ</span> = дорога","rep":"طَرِيقٌ"},{"t":"bq","n":"٤","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x4_2","o":["w_waqt","w_yafal","w_an","w_yukhbir"],"ot":"pic","c":0,"ex":"<span class=\"a\" dir=\"rtl\">وَقْتٌ</span> = время","rep":"وَقْتٌ"},{"t":"bq","n":"٤","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x4_3","o":["w_amam","w_yukhbir","w_khalf","w_waqt"],"ot":"pic","c":0,"ex":"<span class=\"a\" dir=\"rtl\">أَمَامَ</span> = перед","rep":"أَمَامَ"},{"t":"bq","n":"٤","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x4_4","o":["w_khalf","w_yafal","w_an","w_amam"],"ot":"pic","c":0,"ex":"<span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за, позади","rep":"خَلْفَ"},{"t":"bq","n":"٤","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x4_5","o":["w_an","w_yabhath","w_waqt","w_amam"],"ot":"pic","c":0,"ex":"<span class=\"a\" dir=\"rtl\">عَنْ</span> = о, про","rep":"عَنْ"},{"t":"bq","n":"٤","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери картинку","au":"hw_x4_6","o":["w_huwa","w_yafal","w_an","w_waqt"],"ot":"pic","c":0,"ex":"<span class=\"a\" dir=\"rtl\">هُوَ</span> = он","rep":"هُوَ"}]},{"n":1,"q":[{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_0","o":["يَفْعَلُ","يُخْبِرُ","طَرِيقٌ","مَاذَا"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">يَفْعَلُ</span> = он делает","rep":"يَفْعَلُ"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_1","o":["يَبْحَثُ","يَفْعَلُ","أَمَامَ","كَبِيرٌ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">يَبْحَثُ</span> = он ищет","rep":"يَبْحَثُ"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_2","o":["كَبِيرٌ","طَرِيقٌ","مَاذَا","هُوَ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">كَبِيرٌ</span> = большой","rep":"كَبِيرٌ"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_3","o":["صَغِيرٌ","يَفْعَلُ","مَاذَا","عَنْ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">صَغِيرٌ</span> = маленький","rep":"صَغِيرٌ"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_4","o":["وَقْتٌ","خَلْفَ","يُخْبِرُ","طَرِيقٌ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">وَقْتٌ</span> = время","rep":"وَقْتٌ"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_5","o":["يُخْبِرُ","طَرِيقٌ","صَغِيرٌ","لَيْسَ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">يُخْبِرُ</span> = он сообщает, говорит","rep":"يُخْبِرُ"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_6","o":["خَلْفَ","يَفْعَلُ","هُوَ","لَيْسَ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">خَلْفَ</span> = за, позади","rep":"خَلْفَ"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_7","o":["هُوَ","يَفْعَلُ","لَيْسَ","كَبِيرٌ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">هُوَ</span> = он","rep":"هُوَ"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_8","o":["مَاذَا","عَنْ","لَيْسَ","كَبِيرٌ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">مَاذَا</span> = что?","rep":"مَاذَا"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_9","o":["طَرِيقٌ","لَيْسَ","وَقْتٌ","صَغِيرٌ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">طَرِيقٌ</span> = дорога","rep":"طَرِيقٌ"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_10","o":["لَيْسَ","يَبْحَثُ","طَرِيقٌ","عَنْ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">لَيْسَ</span> = не (он не …)","rep":"لَيْسَ"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_11","o":["أَمَامَ","عَنْ","هُوَ","يَفْعَلُ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">أَمَامَ</span> = перед","rep":"أَمَامَ"},{"t":"bq","n":"٥","h":"اِسْتَمِعْ، وَضَعِ الرَّقْمَ الصَّحِيحَ","pg":"23","lead":"Послушай и выбери слово","au":"hw_x5_12","o":["عَنْ","أَمَامَ","خَلْفَ","لَيْسَ"],"ot":"ar","c":0,"ex":"<span class=\"a\" dir=\"rtl\">عَنْ</span> = о, про","rep":"عَنْ"}]},{"q":[{"t":"lp","k":"p_umm","prev":1,"ex":"<span class=\"a\" dir=\"rtl\">أُمٌّ</span> = мама"},{"t":"rp","k":"p_nazzara","prev":1,"ex":"<span class=\"a\" dir=\"rtl\">نَظَّارَةٌ</span> = очки"},{"t":"lp","k":"p_ab","prev":1,"ex":"<span class=\"a\" dir=\"rtl\">أَبٌ</span> = папа"}]}],"mixAll":1,"i":1},A={"a_amam":"../../a/3/a_amam.mp3?h=4f445d0f","a_an":"../../a/3/a_an.mp3?h=01aff0d3","a_huwa":"../../a/3/a_huwa.mp3?h=844b1ce2","a_kabir":"../../a/3/a_kabir.mp3?h=463be893","a_khalf":"../../a/3/a_khalf.mp3?h=3bfcde84","a_laysa":"../../a/3/a_laysa.mp3?h=2bdc6e1e","a_madha":"../../a/3/a_madha.mp3?h=ad7c4d64","a_saghir":"../../a/3/a_saghir.mp3?h=9337626d","a_tariq":"../../a/3/a_tariq.mp3?h=dad29591","a_waqt":"../../a/3/a_waqt.mp3?h=4ab549dc","a_yabhath":"../../a/3/a_yabhath.mp3?h=9b2da7bd","a_yafal":"../../a/3/a_yafal.mp3?h=2561573c","a_yukhbir":"../../a/3/a_yukhbir.mp3?h=5cbda1d5","ay_0":"../../a/3/ay_0.mp3?h=3cec8784","ay_1":"../../a/3/ay_1.mp3?h=1b6629cd","ay_2":"../../a/3/ay_2.mp3?h=a5b8cd9d","ay_3":"../../a/3/ay_3.mp3?h=c2e00b01","ay_4":"../../a/3/ay_4.mp3?h=dc11ca5c","d_0":"../../a/3/d_0.mp3?h=12a98f2b","d_1":"../../a/3/d_1.mp3?h=49dfbfe1","d_2":"../../a/3/d_2.mp3?h=d7daefec","d_3":"../../a/3/d_3.mp3?h=363d1a70","d_4":"../../a/3/d_4.mp3?h=78571b07","d_5":"../../a/3/d_5.mp3?h=f163ac79","d_6":"../../a/3/d_6.mp3?h=5efd0d3f","e5_0":"../../a/3/e5_0.mp3?h=5ae01e7e","e5_1":"../../a/3/e5_1.mp3?h=b0b814aa","e5_2":"../../a/3/e5_2.mp3?h=308da672","e5_3":"../../a/3/e5_3.mp3?h=8326224e","e6_0":"../../a/3/e6_0.mp3?h=76c0ec73","e6_1":"../../a/3/e6_1.mp3?h=662ba8c4","e6_2":"../../a/3/e6_2.mp3?h=aaffae9e","e6_3":"../../a/3/e6_3.mp3?h=a0a41ce1","e6_4":"../../a/3/e6_4.mp3?h=3d8e8986","hw_e5_0":"../../a/3/hw_e5_0.mp3?h=92affe90","hw_e5_1":"../../a/3/hw_e5_1.mp3?h=2af787cf","hw_e5_2":"../../a/3/hw_e5_2.mp3?h=c6e7b0a5","hw_e5_3":"../../a/3/hw_e5_3.mp3?h=8ab813b9","hw_e6_0":"../../a/3/hw_e6_0.mp3?h=8fbd454f","hw_e6_1":"../../a/3/hw_e6_1.mp3?h=2e16a694","hw_e6_2":"../../a/3/hw_e6_2.mp3?h=13c83e6e","hw_e6_3":"../../a/3/hw_e6_3.mp3?h=bd1befcd","hw_e6_4":"../../a/3/hw_e6_4.mp3?h=9a0eceba","hw_shq_0":"../../a/3/hw_shq_0.mp3?h=77b03478","hw_shq_1":"../../a/3/hw_shq_1.mp3?h=72f2d37e","hw_shq_2":"../../a/3/hw_shq_2.mp3?h=cc9c828e","hw_shq_3":"../../a/3/hw_shq_3.mp3?h=a970defd","hw_shq_4":"../../a/3/hw_shq_4.mp3?h=06686a98","hw_shq_5":"../../a/3/hw_shq_5.mp3?h=6b12c6ad","hw_shq_6":"../../a/3/hw_shq_6.mp3?h=5c9956d2","hw_shq_7":"../../a/3/hw_shq_7.mp3?h=a62169a6","hw_x3_0":"../../a/3/hw_x3_0.mp3?h=2e04227a","hw_x3_1":"../../a/3/hw_x3_1.mp3?h=5b8ff2c9","hw_x3_2":"../../a/3/hw_x3_2.mp3?h=40582276","hw_x3_3":"../../a/3/hw_x3_3.mp3?h=54f80b86","hw_x3_4":"../../a/3/hw_x3_4.mp3?h=d82faed0","hw_x3_5":"../../a/3/hw_x3_5.mp3?h=7eaec90b","hw_x4_0":"../../a/3/hw_x4_0.mp3?h=79dc0fe6","hw_x4_1":"../../a/3/hw_x4_1.mp3?h=d0cfa0d9","hw_x4_2":"../../a/3/hw_x4_2.mp3?h=a49e9901","hw_x4_3":"../../a/3/hw_x4_3.mp3?h=d4fb4056","hw_x4_4":"../../a/3/hw_x4_4.mp3?h=7c88f56f","hw_x4_5":"../../a/3/hw_x4_5.mp3?h=eaf07517","hw_x4_6":"../../a/3/hw_x4_6.mp3?h=6a8e0105","hw_x5_0":"../../a/3/hw_x5_0.mp3?h=4dee400f","hw_x5_1":"../../a/3/hw_x5_1.mp3?h=ea65328e","hw_x5_10":"../../a/3/hw_x5_10.mp3?h=f35bceaa","hw_x5_11":"../../a/3/hw_x5_11.mp3?h=102a9f5a","hw_x5_12":"../../a/3/hw_x5_12.mp3?h=e5c240fc","hw_x5_2":"../../a/3/hw_x5_2.mp3?h=5acc2666","hw_x5_3":"../../a/3/hw_x5_3.mp3?h=28ad9932","hw_x5_4":"../../a/3/hw_x5_4.mp3?h=1e8bd814","hw_x5_5":"../../a/3/hw_x5_5.mp3?h=570f8f75","hw_x5_6":"../../a/3/hw_x5_6.mp3?h=2e16b144","hw_x5_7":"../../a/3/hw_x5_7.mp3?h=6f2035cf","hw_x5_8":"../../a/3/hw_x5_8.mp3?h=d4f026fb","hw_x5_9":"../../a/3/hw_x5_9.mp3?h=d5bcc7b7","hz_0":"../../a/3/hz_0.mp3?h=122f18b4","hz_1":"../../a/3/hz_1.mp3?h=c8ada3e6","hz_10":"../../a/3/hz_10.mp3?h=c3137842","hz_11":"../../a/3/hz_11.mp3?h=642160c0","hz_12":"../../a/3/hz_12.mp3?h=efb9ec49","hz_13":"../../a/3/hz_13.mp3?h=ff0ac509","hz_14":"../../a/3/hz_14.mp3?h=fe7b4f0c","hz_15":"../../a/3/hz_15.mp3?h=695665c2","hz_16":"../../a/3/hz_16.mp3?h=124088ef","hz_17":"../../a/3/hz_17.mp3?h=e74e9f69","hz_18":"../../a/3/hz_18.mp3?h=d34717d8","hz_19":"../../a/3/hz_19.mp3?h=64c7e5d5","hz_2":"../../a/3/hz_2.mp3?h=524c4648","hz_20":"../../a/3/hz_20.mp3?h=16ca77eb","hz_21":"../../a/3/hz_21.mp3?h=c4b8a7ad","hz_22":"../../a/3/hz_22.mp3?h=990cc791","hz_23":"../../a/3/hz_23.mp3?h=3066b844","hz_24":"../../a/3/hz_24.mp3?h=4fa37c45","hz_3":"../../a/3/hz_3.mp3?h=87dfefff","hz_4":"../../a/3/hz_4.mp3?h=efe7219f","hz_5":"../../a/3/hz_5.mp3?h=c631bbe8","hz_6":"../../a/3/hz_6.mp3?h=b5ed8913","hz_7":"../../a/3/hz_7.mp3?h=54e12eac","hz_8":"../../a/3/hz_8.mp3?h=7da2c993","hz_9":"../../a/3/hz_9.mp3?h=6d747292","shq_0":"../../a/3/shq_0.mp3?h=c4ea27a6","shq_1":"../../a/3/shq_1.mp3?h=2f3a40b6","shq_2":"../../a/3/shq_2.mp3?h=ba4d1f58","shq_3":"../../a/3/shq_3.mp3?h=b9421203","shq_4":"../../a/3/shq_4.mp3?h=4df70203","shq_5":"../../a/3/shq_5.mp3?h=b3740c49","shq_6":"../../a/3/shq_6.mp3?h=440ff93e","shq_7":"../../a/3/shq_7.mp3?h=495ed194","t_bayti":"../../a/3/t_bayti.mp3?h=ef511362","t_kabir":"../../a/3/t_kabir.mp3?h=8b18b9f7","t_tafal":"../../a/3/t_tafal.mp3?h=0e66b9d9","x3_0":"../../a/3/x3_0.mp3?h=5aff0f47","x3_1":"../../a/3/x3_1.mp3?h=9a08877c","x3_2":"../../a/3/x3_2.mp3?h=787f108c","x3_3":"../../a/3/x3_3.mp3?h=b8ce3f14","x3_4":"../../a/3/x3_4.mp3?h=72384cea","x3_5":"../../a/3/x3_5.mp3?h=32087610","x4_0":"../../a/3/x4_0.mp3?h=03afa2ec","x4_1":"../../a/3/x4_1.mp3?h=60c54768","x4_2":"../../a/3/x4_2.mp3?h=e463a290","x4_3":"../../a/3/x4_3.mp3?h=405dad40","x4_4":"../../a/3/x4_4.mp3?h=71ed5ab8","x4_5":"../../a/3/x4_5.mp3?h=0b1cb006","x4_6":"../../a/3/x4_6.mp3?h=76802588","x5_0":"../../a/3/x5_0.mp3?h=87fcb944","x5_1":"../../a/3/x5_1.mp3?h=adfefe3e","x5_10":"../../a/3/x5_10.mp3?h=65c4a3ec","x5_11":"../../a/3/x5_11.mp3?h=4a6ee815","x5_12":"../../a/3/x5_12.mp3?h=ca465e41","x5_2":"../../a/3/x5_2.mp3?h=17c4225e","x5_3":"../../a/3/x5_3.mp3?h=1dfe94a2","x5_4":"../../a/3/x5_4.mp3?h=e04d7ed1","x5_5":"../../a/3/x5_5.mp3?h=088c1c65","x5_6":"../../a/3/x5_6.mp3?h=7015c327","x5_7":"../../a/3/x5_7.mp3?h=3d247fab","x5_8":"../../a/3/x5_8.mp3?h=10ab3b55","x5_9":"../../a/3/x5_9.mp3?h=84d456b6","b_room":"../../a/3/b_room.jpg?h=582c9e31","b_text":"../../a/3/b_text.jpg?h=df152481","card":"../../a/3/card.jpg?h=070744b6","e5p_read":"../../a/3/e5p_read.jpg?h=1e5f3435","e5p_road":"../../a/3/e5p_road.jpg?h=9b244dfe","e5p_tell":"../../a/3/e5p_tell.jpg?h=210adf17","e6p_car":"../../a/3/e6p_car.jpg?h=85ae30bc","e6p_front":"../../a/3/e6p_front.jpg?h=fb3517b2","e6p_time":"../../a/3/e6p_time.jpg?h=84c1c5ae","g_1":"../../a/3/g_1.jpg?h=66b8e176","g_3":"../../a/3/g_3.jpg?h=c0766c20","g_4":"../../a/3/g_4.jpg?h=387beebd","g_5":"../../a/3/g_5.jpg?h=c5c9efd1","g_6":"../../a/3/g_6.jpg?h=0409359e","lf_farid":"../../a/3/lf_farid.jpg?h=484afdcd","lf_khadija":"../../a/3/lf_khadija.jpg?h=218f0b5b","lf_khawla":"../../a/3/lf_khawla.jpg?h=b61b31b8","lf_nadim":"../../a/3/lf_nadim.jpg?h=22cbe720","lf_salih":"../../a/3/lf_salih.jpg?h=270f456e","lf_wafa":"../../a/3/lf_wafa.jpg?h=cf5cb394","pr_bayt":"../../a/3/pr_bayt.jpg?h=68be0318","pr_haqiba":"../../a/3/pr_haqiba.jpg?h=fa8155b3","pr_hidha":"../../a/3/pr_hidha.jpg?h=d450c85a","pr_hidha_b":"../../a/3/pr_hidha_b.jpg?h=7dcc5b06","pr_q_ahmar":"../../a/3/pr_q_ahmar.jpg?h=782daae0","pr_q_asfar":"../../a/3/pr_q_asfar.jpg?h=affc64b3","pr_q_azraq":"../../a/3/pr_q_azraq.jpg?h=43d11139","pr_q_short":"../../a/3/pr_q_short.jpg?h=048f39d4","pr_saa":"../../a/3/pr_saa.jpg?h=44ebb9dd","pr_sayyara":"../../a/3/pr_sayyara.jpg?h=d46a2401","scene":"../../a/3/scene.jpg?h=bc1f89d3","scene2":"../../a/3/scene2.jpg?h=eea454b9","sp_boy":"../../a/3/sp_boy.jpg?h=070b69f6","sp_girl":"../../a/3/sp_girl.jpg?h=c382ab16","sp_house":"../../a/3/sp_house.jpg?h=e8a0f384","sp_mom":"../../a/3/sp_mom.jpg?h=951e357a","w_ab":"../../a/3/w_ab.jpg?h=02c58a91","w_amam":"../../a/3/w_amam.jpg?h=1f8fcc09","w_amm":"../../a/3/w_amm.jpg?h=6f0675dd","w_an":"../../a/3/w_an.jpg?h=527b5fff","w_huwa":"../../a/3/w_huwa.jpg?h=e3daaa5e","w_jadd":"../../a/3/w_jadd.jpg?h=2fd3f279","w_kabir":"../../a/3/w_kabir.jpg?h=c506fc7a","w_khalf":"../../a/3/w_khalf.jpg?h=38a9522e","w_laysa":"../../a/3/w_laysa.jpg?h=d5a152bc","w_madha":"../../a/3/w_madha.jpg?h=8aeca391","w_saghir":"../../a/3/w_saghir.jpg?h=c1c43071","w_tariq":"../../a/3/w_tariq.jpg?h=67caeba4","w_umm":"../../a/3/w_umm.jpg?h=08aeb935","w_waqt":"../../a/3/w_waqt.jpg?h=f5a495b7","w_yabhath":"../../a/3/w_yabhath.jpg?h=50d263af","w_yafal":"../../a/3/w_yafal.jpg?h=b4b73caf","w_yukhbir":"../../a/3/w_yukhbir.jpg?h=f1d81f8b"},PV=[{"k":"p_bayda","w":"بَيْضَاءُ","img":"../../a/2/w_bayda.jpg?h=821e08a8","aud":"../../a/2/a_bayda.mp3?h=dcb0a371"},{"k":"p_sawda","w":"سَوْدَاءُ","img":"../../a/2/w_sawda.jpg?h=a50bc433","aud":"../../a/2/a_sawda.mp3?h=1e97b2a0"},{"k":"p_zarqa","w":"زَرْقَاءُ","img":"../../a/2/w_zarqa.jpg?h=8ca4534d","aud":"../../a/2/a_zarqa.mp3?h=432bff8c"},{"k":"p_khadra","w":"خَضْرَاءُ","img":"../../a/2/w_khadra.jpg?h=d0cb538c","aud":"../../a/2/a_khadra.mp3?h=4dc33b87"},{"k":"p_safra","w":"صَفْرَاءُ","img":"../../a/2/w_safra.jpg?h=ba1245e4","aud":"../../a/2/a_safra.mp3?h=d6db365d"},{"k":"p_hamra","w":"حَمْرَاءُ","img":"../../a/2/w_hamra.jpg?h=5e7a0f2d","aud":"../../a/2/a_hamra.mp3?h=213b38e4"},{"k":"p_ab","w":"أَبٌ","img":"../../a/2/w_ab.jpg?h=02c58a91","aud":"../../a/2/a_ab.mp3?h=fda16723"},{"k":"p_umm","w":"أُمٌّ","img":"../../a/2/w_umm.jpg?h=08aeb935","aud":"../../a/2/a_umm.mp3?h=c505a2b1"},{"k":"p_saa","w":"سَاعَةٌ","img":"../../a/2/w_saa.jpg?h=2158f937","aud":"../../a/2/a_saa.mp3?h=777998cc"},{"k":"p_kura","w":"كُرَةٌ","img":"../../a/2/w_kura.jpg?h=c8baa27d","aud":"../../a/2/a_kura.mp3?h=e7a3e15c"},{"k":"p_nazzara","w":"نَظَّارَةٌ","img":"../../a/2/w_nazzara.jpg?h=4c0c772e","aud":"../../a/2/a_nazzara.mp3?h=2635a177"},{"k":"p_ayya","w":"أَيَّةُ","img":"../../a/2/w_ayya.jpg?h=3426b841","aud":"../../a/2/a_ayya.mp3?h=44ce1ccd"},{"k":"p_yurid","w":"يُرِيدُ","img":"../../a/2/w_yurid.jpg?h=ec959344","aud":"../../a/2/a_yurid.mp3?h=1543a181"}];
+</script>
+<script>
+// ===== Домашка «живой книги»: данные D (урок), P (часть), A (адреса картинок и звука), PV (слова прошлого урока) =====
+const $=s=>document.querySelector(s),app=$('#app');
+const h=s=>{const t=document.createElement('template');t.innerHTML=s.trim();return t.content.firstChild};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const PLAY='<svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg>';
+const W={};D.words.forEach(w=>W[w.k]={...w,img:A['w_'+w.k],aud:A['a_'+w.k]});
+(PV||[]).forEach(w=>W[w.k]=w);
+const PW=(P.words||D.words.map(w=>w.k)).filter(k=>W[k]&&W[k].img&&W[k].aud);
+const ALLW=D.words.map(w=>w.k).filter(k=>W[k].img&&W[k].aud);
+const LINES=(P.lines||D.dialog.map((_,i)=>i)).filter(i=>A['d_'+i]);
+const KEY='k3dz:'+D.n+'-'+P.i; // книга 3: свой ключ, чтобы не смешаться с книгой 2 (сайты на одном адресе)
+// ---------- звук ----------
+const au=new Audio();au.preload='auto';let glow=null;
+function play(src,el){return new Promise(r=>{if(glow)glow.classList.remove('on');if(!src){r();return}
+ au.pause();au.src=src;glow=el||null;if(el)el.classList.add('on');
+ const end=()=>{if(el)el.classList.remove('on');au.onended=au.onerror=null;r()};au.onended=end;au.onerror=end;
+ au.play().catch(end)})}
+const plBtn=(src,sm)=>{const b=h(`<button class="pl${sm?' sm':''}" aria-label="Слушать">${PLAY}</button>`);b.onclick=()=>play(src,b);return b};
+// ---------- вопросы ----------
+const clean=s=>s.replace(/[.،,؟?!:«»"]/g,'');
+const toks=i=>D.dialog[i][1].split(/\s+/).filter(Boolean);
+// часть из блоков (P.seq): блоки по порядку, внутри — n случайных (по порядку книги, если не mix)
+function seqB(){const out=[],used=new Set(),usedP=new Set();
+ const free=ru=>{const c=shuffle(PW.filter(k=>!used.has(k)&&(!ru||W[k].ru)));const k=c[0]||PW[0];used.add(k);return k};
+ P.seq.forEach(bl=>{let ix=bl.q.map((_,i)=>i);if(bl.n)ix=pick(ix,bl.n);if(bl.mix)ix=shuffle(ix);else ix.sort((a,b)=>a-b);
+  ix.forEach(i=>{const q={...bl.q[i]};
+   if(q.t==='match'&&!q.ks)q.ks=pick(PW,4);
+   if(q.t==='gap'&&q.j==null){const ws=toks(q.i).map(clean);const c=ws.map((w,j)=>j).filter(j=>ws[j].length>2);q.j=c[Math.random()*c.length|0]??0}
+   else if(!['bq','build','gap','ld'].includes(q.t)&&!q.k){if(q.prev){const c=shuffle((PV||[]).map(w=>w.k).filter(k=>!usedP.has(k)));q.k=c[0];usedP.add(q.k)}else q.k=free(q.t==='lru'||q.t==='rul')}
+   if(['lp','rp','pw','lw','tf','lru','rul'].includes(q.t)&&!q.k)return;out.push(q)})});
+ if(P.mixAll){let o=shuffle(out);const ty=q=>q.t==='bq'?(q.pg||'')+q.n:q.t;for(let n=0;n<60;n++){let bad=false;for(let i=1;i<o.length;i++)if(ty(o[i])===ty(o[i-1])||o[i].k&&o[i].k===o[i-1].k){const j=Math.random()*o.length|0;[o[i],o[j]]=[o[j],o[i]];bad=true}if(!bad)break}return o}
+ return out}
+function words1(k,types){return types.map(t=>({t,k}))}
+function build(){if(P.seq)return seqB();
+ const Q=[],per=P.per||2,T=['lp','rp','pw','lw','tf'];let ti=Math.random()*T.length|0;
+ PW.forEach(k=>{for(let j=0;j<per;j++){Q.push({t:T[ti%T.length],k});ti+=2}});
+ // соедини: каждое слово части хотя бы раз
+ const mr=P.match??Math.ceil(PW.length/4);let pool=shuffle(PW);
+ for(let r=0;r<mr;r++){let ks=pool.splice(0,4);if(ks.length<4)ks=ks.concat(pick(ALLW.filter(k=>!ks.includes(k)),4-ks.length));if(!pool.length)pool=shuffle(PW);Q.push({t:'match',ks})}
+ const okB=LINES.filter(i=>{const n=toks(i).length;return n>=3&&n<=7}),okG=LINES.filter(i=>toks(i).length>=2);
+ pick(okB,P.build??2).forEach(i=>Q.push({t:'build',i}));
+ pick(okG,P.gap??2).forEach(i=>{const ws=toks(i).map(clean);const cand=ws.map((w,j)=>j).filter(j=>ws[j].length>2);Q.push({t:'gap',i,j:cand[Math.random()*cand.length|0]??0})});
+ pick(LINES,P.ld??2).forEach(i=>Q.push({t:'ld',i}));
+ if(P.ru){pick(PW.filter(k=>W[k].ru),P.ru.lru||0).forEach(k=>Q.push({t:'lru',k}));pick(PW.filter(k=>W[k].ru),P.ru.rul||0).forEach(k=>Q.push({t:'rul',k}))}
+ if(D.wk&&P.wk){const n=P.wk,r=()=>Math.random()*7|0;for(let j=0;j<(n.find||0);j++)Q.push({t:'wfind',d:r()});for(let j=0;j<(n.gap||0);j++)Q.push({t:'wgap',d:r()});
+  pick([1,2,3,4,5,6],n.num||0).forEach(d=>Q.push({t:'wnum',d}));pick([0,1,2,3,4,5,6],n.night||0).forEach(d=>Q.push({t:'wnight',d}))}
+ (P.prev?pick((PV||[]).map(w=>w.k),P.prev):[]).forEach(k=>Q.push({t:Math.random()<.5?'lp':'rp',k,prev:1}));
+ // перемешать, но не ставить два одинаковых типа подряд и не начинать с диалога
+ let out=shuffle(Q);for(let n=0;n<40;n++){let bad=false;for(let i=1;i<out.length;i++)if(out[i].t===out[i-1].t||out[i].k&&out[i].k===out[i-1].k){const j=Math.random()*out.length|0;[out[i],out[j]]=[out[j],out[i]];bad=true}if(!bad)break}
+ return out.slice(0,25)}
+const others=(k,n,pool)=>pick((pool||ALLW).filter(x=>x!==k&&W[x].w!==W[k].w),n);
+// мини-поезд недели: 7 вагонов справа налево; gap — вагон с «?», moon — луна перед этим вагоном
+function mini(gap=-1,moon=-1){const el=h('<div class="wtr"></div>');const w=D.wk.days.map((k,i)=>{const e=h(`<button class="wv${i===gap?' q':''}" style="background:linear-gradient(180deg,${D.wk.col[i]}cc,${D.wk.col[i]})"><span class="ar">${W[k].w.replace(/^الْ?/,'').replace(/^ال/,'')}</span><i>${D.wk.d[i]}</i>${i===moon?'<b class="wm">🌙</b>':''}</button>`);el.append(e);return e});return {el,w}}
+const dayLine=i=>W[D.wk.days[i]].w+(D.wk.root[i]?' ← '+D.wk.root[i].replace(/<\/?b>/g,'')+' · '+D.wk.d[i]:(D.wk.d[i]?' · '+D.wk.d[i]:''));
+// ---------- экраны ----------
+let QS=[],cur=0,first={},errs=new Set(),errsT=new Set(),second=[],inSecond=false,res=[];
+function header(extra){return `<div class="hd"><div class="top"><div class="badge">${D.n}</div><div class="lt ar">${D.t}</div>${extra||''}</div>`}
+function start(){QS=build();const best=+(localStorage.getItem(KEY)||0);
+ const pics=PW.slice(0,6).map(k=>`<img src="${W[k].img}" alt="">`).join('');
+ app.innerHTML=header()+`<div class="h1">Домашка · часть ${P.i}</div><div class="h2">${P.t}</div><div class="pics">${pics}</div></div>
+ <div class="card"><div class="stats"><div class="stat"><b>${QS.length}</b><span>вопросов</span></div><div class="stat"><b>10</b><span>минут</span></div><div class="stat"><b>🎧</b><span>со звуком</span></div></div>
+ <input class="name" id="nm" placeholder="Твоё имя" autocomplete="off" maxlength="24" value="${(localStorage.getItem('dz:name')||'').replace(/"/g,'')}">
+ <button class="btn gold" id="go">Начать ▶</button>
+ <div class="hint">Ошибки вернутся в конце — второй шанс${best?` · лучший результат ${best}`:''}</div></div>`;
+ $('#go').onclick=()=>{const nm=$('#nm').value.trim();if(!nm){$('#nm').focus();$('#nm').style.borderColor='var(--gold)';return}
+  localStorage.setItem('dz:name',nm);au.src=A['d_0']||'';au.play().then(()=>au.pause()).catch(()=>{});
+  cur=0;first={};errs=new Set();errsT=new Set();second=[];inSecond=false;res=QS.map(()=>'');ask()}}
+function dotsHtml(){return `<div class="dots">${QS.map((_,i)=>`<i class="${i===cur&&!inSecond?'now':res[i]}"></i>`).join('')}</div>`}
+function frame(title){app.innerHTML=header(`<div class="cnt">${inSecond?'↺':(cur+1)+' / '+QS.length}</div>`)+dotsHtml()+`</div><div class="card">${inSecond?'<div style="text-align:center"><span class="second">Второй шанс</span></div>':''}<div class="q">${title}</div><div id="body"></div><div class="fb" id="fb"></div><button class="btn dark next" id="nx">Дальше ›</button></div>`;
+ $('#nx').onclick=go;return $('#body')}
+function curQ(){return inSecond?QS[second[0]]:QS[cur]}
+function mark(ok,word,arText){const idx=inSecond?second[0]:cur;
+ if(!inSecond){res[idx]=ok?'ok':'bad';first[idx]=ok;if(!ok){second.push(idx);const q=QS[idx];if(q.k)errs.add(q.k);if(q.ks)q.ks.forEach(k=>q.miss&&q.miss.has(k)&&errs.add(k));if(q.i!=null)errs.add('d'+q.i);if(q.rep)errsT.add(q.rep)}}
+ const fb=$('#fb');fb.className='fb show '+(ok?'ok':'bad');fb.innerHTML=(ok?['Верно! 👏','Молодец! ⭐','Отлично! ✓'][Math.random()*3|0]:(arText?'Запомни так:':'Правильный ответ отмечен ✓'))+(arText?`<span class="ar">${arText}</span>`:'');
+ {const q=QS[idx];if(q.ex&&(!ok||q.exAll))fb.insertAdjacentHTML('beforeend',`<div class="ex">${q.ex}</div>`)}
+ $('#nx').classList.add('show');$('#nx').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function go(){au.pause();if(inSecond){second.shift();second.length?ask():finish();return}
+ cur++;if(cur<QS.length)ask();else if(second.length){inSecond=true;ask()}else finish()}
+function choose(box,opts,isRight,after){let done=false;
+ opts.forEach(o=>o.el.onclick=()=>{if(done)return;done=true;const ok=isRight(o);o.el.classList.add(ok?'ok':'bad');
+  if(!ok)opts.filter(isRight).forEach(r=>r.el.classList.add('ok'));opts.forEach(x=>{if(!x.el.classList.contains('ok')&&!x.el.classList.contains('bad'))x.el.classList.add('dim')});after(ok)})}
+function ask(){const q=curQ();window.scrollTo(0,0);R[q.t](q)}
+const R={
+ lp(q){const b=frame('Послушай и выбери картинку');const p=plBtn(W[q.k].aud);b.append(p);
+  const ks=shuffle([q.k,...others(q.k,3,q.prev?Object.keys(W).filter(k=>W[k].img):null)]);const g=h('<div class="opts"></div>');
+  const opts=ks.map(k=>({k,el:h(`<button class="o pic"><img src="${W[k].img}" alt=""></button>`)}));opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.k===q.k,ok=>mark(ok,q.k,W[q.k].w));setTimeout(()=>p.click(),350)},
+ rp(q){const b=frame('Прочитай и выбери картинку');b.append(h(`<div class="big ar">${W[q.k].w}</div>`));
+  const ks=shuffle([q.k,...others(q.k,3,q.prev?Object.keys(W).filter(k=>W[k].img):null)]);const g=h('<div class="opts"></div>');
+  const opts=ks.map(k=>({k,el:h(`<button class="o pic"><img src="${W[k].img}" alt=""></button>`)}));opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.k===q.k,ok=>{mark(ok,q.k,W[q.k].w);play(W[q.k].aud)})},
+ pw(q){const b=frame('Что на картинке? Выбери слово');b.append(h(`<img class="bigpic" src="${W[q.k].img}" alt="">`));
+  const ks=shuffle([q.k,...others(q.k,3)]);const g=h('<div class="opts"></div>');
+  const opts=ks.map(k=>({k,el:h(`<button class="o ar">${W[k].w}</button>`)}));opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.k===q.k,ok=>{mark(ok,q.k,ok?'':W[q.k].w);play(W[q.k].aud)})},
+ lw(q){const b=frame('Послушай и выбери слово');const p=plBtn(W[q.k].aud);b.append(p);
+  const ks=shuffle([q.k,...others(q.k,3)]);const g=h('<div class="opts"></div>');
+  const opts=ks.map(k=>({k,el:h(`<button class="o ar">${W[k].w}</button>`)}));opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.k===q.k,ok=>mark(ok,q.k));setTimeout(()=>p.click(),350)},
+ tf(q){if(q.y==null){q.y=Math.random()<.5?q.k:others(q.k,1)[0]}
+  const b=frame('Послушай. Это правда?');const p=plBtn(W[q.y].aud,1);const row=h('<div class="tfrow"></div>');row.append(h(`<img class="bigpic" src="${W[q.k].img}" alt="">`),p);b.append(row);
+  const g=h('<div class="yn"></div>');const opts=[{v:true,el:h('<button class="o">✓</button>')},{v:false,el:h('<button class="o">✕</button>')}];opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.v===(q.y===q.k),ok=>{mark(ok,q.k,W[q.k].w);setTimeout(()=>play(W[q.k].aud),300)});setTimeout(()=>p.click(),350)},
+ match(q){const b=frame('Соедини слово с картинкой');const m=h('<div class="mt"><svg></svg></div>');b.append(m);q.miss=new Set();
+  const L=shuffle(q.ks),Rr=shuffle(q.ks);let sel=null,left=q.ks.length,miss=false;const svg=m.querySelector('svg');
+  const cols=['#ee7a12','#8a5a00','#2f80d1','#c0457d'];const cells={};
+  for(let r=0;r<q.ks.length;r++){const a=h(`<button class="o ar" data-k="${Rr[r]}">${W[Rr[r]].w}</button>`),p=h(`<button class="o pic" data-k="${L[r]}"><img src="${W[L[r]].img}" alt=""></button>`);
+   a.style.gridColumn=2;a.style.gridRow=r+1;p.style.gridColumn=1;p.style.gridRow=r+1;m.append(a,p);cells['w'+Rr[r]]=a;cells['p'+L[r]]=p}
+  const tap=(el,side)=>{if(el.classList.contains('done'))return;
+   if(side==='w'){play(W[el.dataset.k].aud);document.querySelectorAll('.mt .sel').forEach(x=>x.classList.remove('sel'));sel=el;el.classList.add('sel');return}
+   if(!sel){el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),400);return}
+   if(sel.dataset.k===el.dataset.k){const c=cols[left%4];[sel,el].forEach(x=>{x.classList.remove('sel');x.classList.add('done','ok');x.style.setProperty('box-shadow',`0 0 0 3px ${c}`)});
+    const mr=m.getBoundingClientRect(),r1=sel.getBoundingClientRect(),r2=el.getBoundingClientRect();
+    svg.insertAdjacentHTML('beforeend',`<line x1="${r1.left-mr.left}" y1="${r1.top+r1.height/2-mr.top}" x2="${r2.right-mr.left}" y2="${r2.top+r2.height/2-mr.top}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`);
+    sel=null;left--;if(!left)mark(!miss)}
+   else{miss=true;q.miss.add(sel.dataset.k);el.classList.add('bad');setTimeout(()=>el.classList.remove('bad'),450)}};
+  Object.values(cells).forEach(el=>el.onclick=()=>tap(el,el.classList.contains('pic')?'p':'w'))},
+ build(q){const b=frame('Послушай и собери фразу');const p=plBtn(A['d_'+q.i]);b.append(p);
+  const ws=toks(q.i);const line=h('<div class="line"></div>'),ch=h('<div class="chips"></div>');b.append(line,ch);let n=0,miss=false;
+  shuffle(ws.map((w,j)=>({w,j}))).forEach(o=>{const c=h(`<button class="chip ar">${o.w}</button>`);ch.append(c);
+   c.onclick=()=>{if(n>=ws.length)return;if(clean(ws[n])===clean(o.w)){c.classList.add('used');line.append(h(`<span class="chip ar in">${o.w}</span>`));n++;
+     if(n===ws.length){mark(!miss);play(A['d_'+q.i],p)}}
+    else{miss=true;c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),450)}}});
+  setTimeout(()=>p.click(),350)},
+ gap(q){const b=frame('Послушай и найди пропавшее слово');const ws=toks(q.i),right=clean(ws[q.j]);
+  const p=plBtn(A['d_'+q.i],1);const row=h('<div class="tfrow"></div>');b.append(row);
+  const s=h(`<div class="sent ar" style="flex:1;margin:0">${ws.map((w,j)=>j===q.j?'<u>&nbsp;</u>':w).join(' ')}</div>`);row.append(s,p);setTimeout(()=>p.click(),350);
+  const pool=[...new Set(D.dialog.flatMap((_,i)=>toks(i).map(clean)).filter(w=>w!==right&&w.length>1))];
+  const opts=shuffle([right,...pick(pool,2)]).map(w=>({w,el:h(`<button class="o ar one">${w}</button>`)}));const g=h('<div class="opts"></div>');opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.w===right,ok=>{s.querySelector('u').textContent=ws[q.j];s.classList.add('done');mark(ok,null,D.dialog[q.i][1]);play(A['d_'+q.i],p)})},
+ ld(q){const b=frame('Послушай и выбери фразу');const p=plBtn(A['d_'+q.i]);b.append(p);
+  const oth=pick(D.dialog.map((_,i)=>i).filter(i=>i!==q.i&&clean(D.dialog[i][1])!==clean(D.dialog[q.i][1])),2);
+  const opts=shuffle([q.i,...oth]).map(i=>({i,el:h(`<button class="o ar one" style="font-size:25px">${D.dialog[i][1]}</button>`)}));const g=h('<div class="opts"></div>');opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.i===q.i,ok=>mark(ok,null,ok?'':D.dialog[q.i][1]));setTimeout(()=>p.click(),350)},
+ // ----- задание книги (часть из блоков): шапка книги, вопрос, объяснение при ошибке -----
+ bq(q){const b=frame(q.lead);
+  if(q.h||q.pg)b.parentNode.insertBefore(h(`<div class="bkh">${q.pg?`<span class="pg">стр. ${q.pg}</span>`:''}${q.h?`<span class="ar">${q.n?q.n+' · ':''}${q.h}</span>`:''}</div>`),b.previousElementSibling);
+  let tx=null,s=null,p=null;
+  if(q.tx){tx=h(`<div class="htx">${q.img?`<img src="${A[q.img]}" alt="">`:''}<div class="ar">${q.tx.map(([id,t])=>`<span data-s="${id}">${t}</span>`).join(' ')}</div></div>`);b.append(tx)}
+  else if(q.img)b.append(h(`<img class="bqimg"${q.big?' style="width:78%;max-width:340px;aspect-ratio:auto"':''} src="${A[q.img]}" alt="">`));
+  const right=q.o[q.c];
+  if(q.s){const s1=q.s.replace('___','<u>&nbsp;</u>');const s2=(q.s2||q.s).replace('___',`<span style="color:var(--g4)">${right}</span>`);
+   s=h(`<div class="sent ar"><span class="s1">${s1}</span><span class="s2">${s2}</span></div>`);if(!q.s.includes('___')&&!q.s2)s.querySelector('.s2').remove();b.append(s)}
+  if(q.au){p=plBtn(A[q.au]);const c=h('<div style="display:flex;justify-content:center;margin-bottom:14px"></div>');c.append(p);b.append(c);setTimeout(()=>p.click(),350)}
+  const cls=q.ot==='pic'?'o pic':q.ot==='ar'?'o ar'+(q.o.length>2&&q.o.some(t=>t.length>14)?' one':''):q.ot==='tx'?'o tx':'o',g=h(`<div class="${q.ot==='yn'||q.o.length===2&&q.ot!=='pic'?'yn':'opts'}"></div>`);
+  let opts=q.o.map((v,i)=>({i,el:h(`<button class="${cls}"${q.ot==='ar'&&v.length>14?' style="font-size:24px"':''}>${q.ot==='pic'?`<img src="${A[v]}" alt="">`:v}</button>`)}));
+  if(!q.fix)opts=shuffle(opts);opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.i===q.c,ok=>{mark(ok);if(s&&s.querySelector('.s2'))s.classList.add('done');
+   if(tx&&q.hl){const e=tx.querySelector(`[data-s="${q.hl}"]`);if(e)e.classList.add('hl')}
+   const fb=$('#fb');
+   if(p)setTimeout(()=>play(A[q.au],p),300);fb.scrollIntoView({behavior:'smooth',block:'nearest'})})},
+ // ----- перевод (P.ru): слушай → русское значение, русское → арабское слово -----
+ lru(q){const b=frame('Послушай. Что это значит?');const p=plBtn(W[q.k].aud);b.append(p);
+  const ks=shuffle([q.k,...others(q.k,3,PW.length>=4?PW:null).filter(k=>W[k].ru&&W[k].ru!==W[q.k].ru)]).slice(0,4);if(!ks.includes(q.k))ks[0]=q.k;
+  const g=h('<div class="opts"></div>');const opts=shuffle(ks).map(k=>({k,el:h(`<button class="o">${W[k].ru}</button>`)}));opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.k===q.k,ok=>mark(ok,q.k,W[q.k].w+' — '+W[q.k].ru));setTimeout(()=>p.click(),350)},
+ rul(q){const b=frame('Как это по-арабски?');b.append(h(`<div class="big" style="font:900 34px/1.3 Nunito;color:var(--g4)">${W[q.k].ru}</div>`));
+  const ks=shuffle([q.k,...others(q.k,3,PW.length>=4?PW:null)]);const g=h('<div class="opts"></div>');
+  const opts=ks.map(k=>({k,el:h(`<button class="o ar">${W[k].w}</button>`)}));opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.k===q.k,ok=>{mark(ok,q.k,W[q.k].w+' — '+W[q.k].ru);play(W[q.k].aud)})},
+ // ----- «Поезд недели» (D.wk): найди вагон, какой пропал, какой по счёту, чей это вечер -----
+ wfind(q){const b=frame('Послушай и найди вагон');const p=plBtn(W[D.wk.days[q.d]].aud,1);b.append(h('<div style="display:flex;justify-content:center;margin-bottom:14px"></div>'));b.lastChild.append(p);
+  const t=mini();b.append(t.el);let done=false;t.w.forEach((w,i)=>w.onclick=()=>{if(done)return;done=true;const ok=i===q.d;w.classList.add(ok?'ok':'bad');if(!ok)t.w[q.d].classList.add('ok');mark(ok,D.wk.days[q.d],dayLine(q.d));play(W[D.wk.days[q.d]].aud)});setTimeout(()=>p.click(),350)},
+ wgap(q){const b=frame('Какой вагон пропал?');const t=mini(q.d);b.append(t.el);
+  const ks=shuffle([q.d,...pick([0,1,2,3,4,5,6].filter(i=>i!==q.d),3)]);const g=h('<div class="opts"></div>');
+  const opts=ks.map(i=>({i,el:h(`<button class="o ar">${W[D.wk.days[i]].w}</button>`)}));opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.i===q.d,ok=>{t.w[q.d].classList.remove('q');mark(ok,D.wk.days[q.d],dayLine(q.d));play(W[D.wk.days[q.d]].aud)})},
+ wnum(q){const b=frame('Какой это день?');b.append(h(`<div class="wbig" style="background:linear-gradient(180deg,${D.wk.col[q.d]}cc,${D.wk.col[q.d]})">${D.wk.d[q.d]}</div>`));
+  const ks=shuffle([q.d,...pick([0,1,2,3,4,5,6].filter(i=>i!==q.d),3)]);const g=h('<div class="opts"></div>');
+  const opts=ks.map(i=>({i,el:h(`<button class="o ar">${W[D.wk.days[i]].w}</button>`)}));opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.i===q.d,ok=>{mark(ok,D.wk.days[q.d],dayLine(q.d));play(W[D.wk.days[q.d]].aud)})},
+ wnight(q){const b=frame('🌙 Это вечер какого дня?');b.append(h(`<div class="sent ar">لَيْلَةَ ${D.wk.g[q.d]}</div>`),h('<div class="hint" style="margin:-4px 0 14px">🌙 ночь приходит раньше своего дня</div>'));const prev=(q.d+6)%7;
+  const ks=shuffle([prev,q.d,(q.d+1)%7]);const g=h('<div class="opts"></div>');
+  const opts=ks.map(i=>({i,el:h(`<button class="o ar one">${W[D.wk.days[i]].w}</button>`)}));opts.forEach(o=>g.append(o.el));b.append(g);
+  choose(b,opts,o=>o.i===prev,ok=>{const t=mini(-1,q.d);b.append(t.el);t.el.style.marginTop='16px';mark(ok,null,'لَيْلَةَ '+D.wk.g[q.d]+' = 🌙 перед '+W[D.wk.days[q.d]].w)})},
+};
+function finish(){const sc=Object.values(first).filter(Boolean).length,n=QS.length,pc=sc/n;
+ const st=pc>=.9?3:pc>=.7?2:pc>=.4?1:0;const best=Math.max(sc,+(localStorage.getItem(KEY)||0));localStorage.setItem(KEY,best);
+ const nm=localStorage.getItem('dz:name')||'',dt=new Date().toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'});
+ const ew=[...errs].filter(k=>W[k]).map(k=>W[k].w),el=[...errs].filter(k=>/^d\d/.test(k)).map(k=>D.dialog[+k.slice(1)][1]).concat([...errsT].filter(t=>!ew.includes(t)));
+ const mz=st===3?'مُمْتَازٌ!':st===2?'جَيِّدٌ جِدًّا!':st===1?'جَيِّدٌ':'حَاوِلْ مَرَّةً أُخْرَى';
+ app.innerHTML=`<div class="hd res">${'<div class="cf">'+(st>=2?'🎉':'💪')+'</div>'}<div class="mz ar">${mz}</div><div class="sc">${sc} / ${n}</div>
+  <div class="stars">${[1,2,3].map(i=>`<span class="${i<=st?'':'off'}">⭐</span>`).join('')}</div></div>
+  <div class="card"><div class="who">${nm} · урок ${+D.num} · часть ${P.i} · ${dt}</div>
+  ${ew.length||el.length?`<div class="rep"><p>Повтори эти слова:</p><div class="rw">${ew.map(w=>`<span class="ar">${w}</span>`).join('')}</div>${el.length?`<p style="margin-top:10px">И фразы:</p><div class="rw">${el.map(w=>`<span class="ar" style="font-size:21px">${w}</span>`).join('')}</div>`:''}</div>`:'<div class="rep"><p>Всё верно с первого раза! 🌟</p></div>'}
+  <div class="shot">📸 Сделай скриншот этого экрана<br>и отправь его учителю</div><button class="link" id="again">↺ Пройти ещё раз</button></div>`;
+// (текст для учителя не нужен: ребёнок присылает скриншот итога)
+ const _txt=`Домашка «${D.ru}», урок ${+D.num}, часть ${P.i} (${P.t}).\nИмя: ${nm}\nВерно с первого раза: ${sc} из ${n} ${'⭐'.repeat(st)}${ew.length?`\nОшибки: ${ew.join('، ')}`:''}${el.length?`\nФразы: ${el.length}`:''}`;
+ $('#again').onclick=start;
+ if(st>=2&&A.ok)play(A.ok)}
+start();
+</script></body></html>
